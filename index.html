@@ -2,14 +2,19 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quảng Ninh - Kỳ Quan & Huyền Thoại</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="description" content="Khám phá Quảng Ninh - Vịnh Hạ Long kỳ quan thế giới, văn hóa phong phú và ẩm thực đặc sắc. Website tương tác với mini games, parallax effects và hiệu ứng 3D độc đáo.">
+    <title>Quảng Ninh - Kỳ Quan & Huyền Thoại | Website Tương Tác 3D</title>
+    
+    <!-- Preconnect for Performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://i.postimg.cc">
     
     <!-- Libraries -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,700;1,400&family=Montserrat:wght@300;400;500;600;700;800&family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     
@@ -31,198 +36,242 @@
                         'qn-gold': '#d4af37',
                         'qn-sand': '#f8f5f2',
                         'qn-green': '#2d6a4f',
-                    },
-                    animation: {
-                        'float': 'float 6s ease-in-out infinite',
-                        'spin-slow': 'spin 15s linear infinite',
-                        'blob': 'blob 7s infinite',
-                        'wave': 'wave 2s infinite linear',
-                        'text-shine': 'text-shine 4s linear infinite',
-                        'cloud-move': 'cloud-move 60s linear infinite',
-                        'marquee': 'marquee 25s linear infinite',
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0)' },
-                            '50%': { transform: 'translateY(-15px)' },
-                        },
-                        blob: {
-                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
-                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
-                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
-                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
-                        },
-                        'text-shine': {
-                            '0%': { backgroundPosition: '200% center' },
-                            '100%': { backgroundPosition: '-200% center' },
-                        },
-                        'cloud-move': {
-                            '0%': { transform: 'translateX(-100%)' },
-                            '100%': { transform: 'translateX(100vw)' },
-                        },
-                        marquee: {
-                            '0%': { transform: 'translateX(100%)' },
-                            '100%': { transform: 'translateX(-100%)' },
-                        }
                     }
                 }
             }
         }
     </script>
     <style>
-        html { scroll-behavior: smooth; }
-        body { overflow-x: hidden; cursor: default; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html { 
+            scroll-behavior: smooth;
+        }
+        
+        body { 
+            overflow-x: hidden; 
+            cursor: default;
+            background: #0a0a0a;
+        }
         
         /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #1a1a1a; }
-        ::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 3px; }
-
-        .reveal {
-            opacity: 0;
-            transform: translateY(40px);
-            transition: all 1s cubic-bezier(0.5, 0, 0, 1);
+        ::-webkit-scrollbar { width: 12px; }
+        ::-webkit-scrollbar-track { 
+            background: linear-gradient(180deg, #1a1a1a, #003355); 
         }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
+        ::-webkit-scrollbar-thumb { 
+            background: linear-gradient(180deg, #d4af37, #005b96); 
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+        ::-webkit-scrollbar-thumb:hover { 
+            background: linear-gradient(180deg, #f0c86e, #007ac9);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+        }
+
+        /* PARALLAX EFFECTS */
+        .parallax {
+            will-change: transform;
+            transition: transform 0.1s ease-out;
+        }
+        
+        .parallax-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 120%;
+            object-fit: cover;
+            will-change: transform;
+        }
+        
+        .parallax-layer {
+            will-change: transform;
+        }
+        
+        /* 3D TRANSFORMS */
+        .transform-3d {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        
+        .tilt-card {
+            transform-style: preserve-3d;
+            transition: transform 0.3s ease;
+        }
+        
+        .tilt-card:hover {
+            transform: rotateY(5deg) rotateX(5deg);
         }
 
         /* Gold Dust Mouse Trail */
         .gold-particle {
             position: fixed;
             pointer-events: none;
-            width: 4px;
-            height: 4px;
-            background: #d4af37;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, #d4af37, #f0c86e);
             border-radius: 50%;
-            box-shadow: 0 0 10px #d4af37, 0 0 20px #d4af37;
-            animation: particle-fade 1s forwards;
+            box-shadow: 0 0 20px #d4af37, 0 0 40px rgba(212, 175, 55, 0.6);
+            animation: particle-fade 1.5s forwards;
             z-index: 9999;
         }
+        
         @keyframes particle-fade {
-            0% { opacity: 1; transform: scale(1); }
-            100% { opacity: 0; transform: scale(0) translateY(20px); }
+            0% { opacity: 1; transform: scale(1) translateY(0) rotate(0deg); }
+            100% { opacity: 0; transform: scale(0) translateY(40px) rotate(360deg); }
         }
 
         /* Flip Cards */
-        .flip-card { background-color: transparent; perspective: 1000px; }
-        .flip-card-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.8s; transform-style: preserve-3d; }
-        .flip-card:hover .flip-card-inner { transform: rotateY(180deg); }
-        .flip-card-front, .flip-card-back { position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; border-radius: 1rem; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
-        .flip-card-back { transform: rotateY(180deg); }
+        .flip-card { 
+            background-color: transparent; 
+            perspective: 1200px;
+        }
+        
+        .flip-card-inner { 
+            position: relative; 
+            width: 100%; 
+            height: 100%; 
+            text-align: center; 
+            transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transform-style: preserve-3d;
+        }
+        
+        .flip-card:hover .flip-card-inner,
+        .flip-card.flipped .flip-card-inner { 
+            transform: rotateY(180deg); 
+        }
+        
+        .flip-card-front, .flip-card-back { 
+            position: absolute; 
+            width: 100%; 
+            height: 100%; 
+            -webkit-backface-visibility: hidden; 
+            backface-visibility: hidden; 
+            border-radius: 1rem; 
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+        
+        .flip-card-back { 
+            transform: rotateY(180deg); 
+        }
 
-        /* Hero Text Shine */
+        /* Hero Text Effects */
         .hero-text-shine {
-            background: linear-gradient(90deg, #ffffff 0%, #d4af37 50%, #ffffff 100%);
+            background: linear-gradient(90deg, #ffffff 0%, #d4af37 25%, #ffffff 50%, #d4af37 75%, #ffffff 100%);
             background-size: 200% auto;
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
-            animation: text-shine 4s linear infinite;
+            animation: text-shine 3s linear infinite;
+        }
+        
+        @keyframes text-shine {
+            0% { background-position: 200% center; }
+            100% { background-position: -200% center; }
+        }
+        
+        .text-shadow-glow {
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.5),
+                         0 0 60px rgba(212, 175, 55, 0.3),
+                         0 0 90px rgba(212, 175, 55, 0.2);
         }
 
-        /* Clouds */
+        /* Floating Clouds with Parallax */
         .cloud {
             position: absolute;
-            background: rgba(255, 255, 255, 0.4);
+            background: rgba(255, 255, 255, 0.6);
             border-radius: 50%;
-            filter: blur(20px);
+            filter: blur(30px);
             z-index: 2;
+            will-change: transform;
         }
-        .cloud-1 { width: 300px; height: 100px; top: 10%; left: -20%; animation-duration: 45s; }
-        .cloud-2 { width: 500px; height: 150px; top: 30%; left: -10%; animation-duration: 60s; animation-delay: -20s; }
-        .cloud-3 { width: 400px; height: 120px; top: 60%; left: -30%; animation-duration: 50s; animation-delay: -10s; }
-
-        /* Music Bars */
-        .music-bar { width: 3px; background-color: #d4af37; animation: equalizer 1s infinite ease-in-out; }
-        @keyframes equalizer { 0%, 100% { height: 8px; } 50% { height: 20px; } }
-
-        /* Ceramic Pattern */
-        .ceramic-pattern {
-            background-color: #0f1215;
-            background-image: radial-gradient(#d4af37 1px, transparent 1px);
-            background-size: 30px 30px;
+        
+        .cloud-1 { 
+            width: 400px; 
+            height: 150px; 
+            top: 10%; 
+            left: -20%; 
+            animation: cloud-float 50s linear infinite; 
+        }
+        
+        .cloud-2 { 
+            width: 600px; 
+            height: 200px; 
+            top: 30%; 
+            left: -10%; 
+            animation: cloud-float 70s linear infinite; 
+            animation-delay: -20s; 
+        }
+        
+        .cloud-3 { 
+            width: 500px; 
+            height: 160px; 
+            top: 60%; 
+            left: -30%; 
+            animation: cloud-float 60s linear infinite; 
+            animation-delay: -10s; 
+        }
+        
+        @keyframes cloud-float {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(calc(100vw + 100%)); }
         }
 
-        /* Image Comparison Hover */
-        .img-comp-container { position: relative; height: 500px; overflow: hidden; border-radius: 1rem; cursor: col-resize;}
-        .img-comp-img { position: absolute; width: 100%; height: 100%; overflow: hidden; transition: width 0.5s ease-out; }
-        .img-comp-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
-        
-        /* Marquee */
-        .marquee-content { display: inline-block; white-space: nowrap; animation: marquee 30s linear infinite; }
-        
-        /* 3D Tilt Effect applied via JS later, base class here */
-        .tilt-card { transform-style: preserve-3d; }
-        
         /* Scroll Progress Bar */
         .scroll-progress {
             position: fixed;
             top: 0;
             left: 0;
             width: 0%;
-            height: 4px;
-            background: linear-gradient(90deg, #d4af37, #005b96, #d4af37);
+            height: 6px;
+            background: linear-gradient(90deg, #d4af37, #005b96, #2d6a4f, #d4af37);
+            background-size: 200% 100%;
             z-index: 10000;
             transition: width 0.1s ease-out;
-            box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.7);
+            animation: gradient-slide 4s ease infinite;
         }
         
-        /* Floating Particles */
-        .particle {
-            position: fixed;
-            border-radius: 50%;
-            pointer-events: none;
-            opacity: 0;
-            animation: particleFloat 15s infinite linear;
+        @keyframes gradient-slide {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
         }
         
-        @keyframes particleFloat {
-            0% {
-                transform: translateY(100vh) translateX(0) rotate(0deg);
-                opacity: 0;
+        /* Custom Cursor - Desktop Only */
+        @media (min-width: 1024px) {
+            .cursor-dot {
+                width: 12px;
+                height: 12px;
+                background: radial-gradient(circle, #d4af37, #f0c86e);
+                border-radius: 50%;
+                position: fixed;
+                pointer-events: none;
+                z-index: 9998;
+                transition: transform 0.15s ease;
+                box-shadow: 0 0 20px #d4af37, 0 0 40px rgba(212, 175, 55, 0.4);
             }
-            10% {
-                opacity: 0.6;
+            
+            .cursor-outline {
+                width: 50px;
+                height: 50px;
+                border: 2px solid rgba(212, 175, 55, 0.7);
+                border-radius: 50%;
+                position: fixed;
+                pointer-events: none;
+                z-index: 9997;
+                transition: all 0.2s ease;
+                box-shadow: 0 0 25px rgba(212, 175, 55, 0.3);
             }
-            90% {
-                opacity: 0.6;
+            
+            .cursor-dot.hover,
+            .cursor-outline.hover {
+                transform: scale(2);
             }
-            100% {
-                transform: translateY(-100vh) translateX(100px) rotate(360deg);
-                opacity: 0;
-            }
-        }
-        
-        /* Custom Cursor */
-        .cursor-dot {
-            width: 8px;
-            height: 8px;
-            background: #d4af37;
-            border-radius: 50%;
-            position: fixed;
-            pointer-events: none;
-            z-index: 9998;
-            transition: transform 0.2s ease;
-            box-shadow: 0 0 10px #d4af37;
-        }
-        
-        .cursor-outline {
-            width: 40px;
-            height: 40px;
-            border: 2px solid rgba(212, 175, 55, 0.5);
-            border-radius: 50%;
-            position: fixed;
-            pointer-events: none;
-            z-index: 9997;
-            transition: all 0.1s ease;
-        }
-        
-        .cursor-dot.hover,
-        .cursor-outline.hover {
-            transform: scale(1.5);
-            background: rgba(212, 175, 55, 0.8);
         }
         
         /* Lightbox */
@@ -234,9 +283,9 @@
             top: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.95);
-            backdrop-filter: blur(10px);
-            animation: fadeIn 0.3s;
+            background: rgba(0, 0, 0, 0.96);
+            backdrop-filter: blur(15px);
+            animation: fadeIn 0.4s;
         }
         
         .lightbox.active {
@@ -249,8 +298,8 @@
             max-width: 90%;
             max-height: 90%;
             border-radius: 1rem;
-            box-shadow: 0 0 50px rgba(212, 175, 55, 0.3);
-            animation: zoomIn 0.3s;
+            box-shadow: 0 0 80px rgba(212, 175, 55, 0.6);
+            animation: zoomInLightbox 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
         }
         
         @keyframes fadeIn {
@@ -258,9 +307,9 @@
             to { opacity: 1; }
         }
         
-        @keyframes zoomIn {
-            from { transform: scale(0.8); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
+        @keyframes zoomInLightbox {
+            from { transform: scale(0.3) rotate(-15deg); opacity: 0; }
+            to { transform: scale(1) rotate(0); opacity: 1; }
         }
         
         .lightbox-close {
@@ -268,66 +317,78 @@
             top: 30px;
             right: 40px;
             color: white;
-            font-size: 40px;
+            font-size: 60px;
             font-weight: bold;
             cursor: pointer;
-            transition: transform 0.3s;
+            transition: all 0.4s;
+            z-index: 10001;
+            text-shadow: 0 0 30px rgba(0,0,0,0.7);
         }
         
         .lightbox-close:hover {
-            transform: rotate(90deg);
+            transform: rotate(270deg) scale(1.3);
             color: #d4af37;
+            text-shadow: 0 0 40px rgba(212, 175, 55, 1);
         }
         
-        /* Image Gallery */
+        /* Gallery with Parallax */
         .gallery-item {
             cursor: pointer;
-            transition: transform 0.3s, box-shadow 0.3s;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
             overflow: hidden;
-            border-radius: 1rem;
+            border-radius: 1.5rem;
+            position: relative;
+        }
+        
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent, rgba(212, 175, 55, 0.2));
+            opacity: 0;
+            transition: opacity 0.5s;
+            z-index: 1;
+        }
+        
+        .gallery-item:hover::before {
+            opacity: 1;
         }
         
         .gallery-item:hover {
-            transform: translateY(-10px) scale(1.02);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            transform: translateY(-20px) scale(1.08) rotate(3deg);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
         }
         
         .gallery-item img {
-            transition: transform 0.5s;
+            transition: transform 0.7s ease;
         }
         
         .gallery-item:hover img {
-            transform: scale(1.1);
+            transform: scale(1.2) rotate(-3deg);
         }
         
-        /* Gradient Text Animation */
+        /* Gradient Text */
         .gradient-text {
             background: linear-gradient(45deg, #005b96, #d4af37, #2d6a4f, #005b96);
             background-size: 300% 300%;
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
-            animation: gradientShift 5s ease infinite;
+            animation: gradient-flow 6s ease infinite;
         }
         
-        @keyframes gradientShift {
+        @keyframes gradient-flow {
             0%, 100% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
         }
         
-        /* Glowing Effect */
-        .glow {
-            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5),
-                        0 0 40px rgba(212, 175, 55, 0.3),
-                        0 0 60px rgba(212, 175, 55, 0.2);
-        }
-        
         /* Glass Morphism */
         .glass {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
         }
         
         /* Shimmer Effect */
@@ -343,7 +404,7 @@
             left: -100%;
             width: 100%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
             animation: shimmer 3s infinite;
         }
         
@@ -352,48 +413,70 @@
             100% { left: 100%; }
         }
         
-        /* Timeline */
-        .timeline-item {
-            position: relative;
-            padding-left: 40px;
-            padding-bottom: 40px;
+        /* Glow Effect */
+        .glow {
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.7),
+                        0 0 60px rgba(212, 175, 55, 0.5),
+                        0 0 90px rgba(212, 175, 55, 0.3);
+            animation: glow-pulse 3s ease-in-out infinite;
         }
         
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0;
-            bottom: 0;
-            width: 2px;
-            background: linear-gradient(to bottom, #d4af37, transparent);
+        @keyframes glow-pulse {
+            0%, 100% { 
+                box-shadow: 0 0 30px rgba(212, 175, 55, 0.7), 
+                           0 0 60px rgba(212, 175, 55, 0.5); 
+            }
+            50% { 
+                box-shadow: 0 0 40px rgba(212, 175, 55, 0.9), 
+                           0 0 80px rgba(212, 175, 55, 0.7); 
+            }
         }
         
-        .timeline-item::after {
-            content: '';
-            position: absolute;
-            left: -6px;
-            top: 0;
-            width: 14px;
-            height: 14px;
+        /* Floating Elements */
+        .float-element {
+            animation: float-smooth 6s ease-in-out infinite;
+        }
+        
+        @keyframes float-smooth {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        
+        /* Magnetic Button Effect */
+        .magnetic-btn {
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #005b96, #d4af37);
             border-radius: 50%;
-            background: #d4af37;
-            box-shadow: 0 0 10px #d4af37;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 999;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.6);
         }
         
-        /* Floating Animation */
-        @keyframes floatUp {
-            0% {
-                transform: translateY(0) rotate(0deg);
-                opacity: 0;
-            }
-            50% {
-                opacity: 1;
-            }
-            100% {
-                transform: translateY(-100vh) rotate(360deg);
-                opacity: 0;
-            }
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            transform: translateY(-10px) scale(1.2) rotate(10deg);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.8);
         }
         
         /* Ripple Effect */
@@ -410,14 +493,14 @@
             width: 0;
             height: 0;
             border-radius: 50%;
-            background: rgba(212, 175, 55, 0.5);
+            background: rgba(255, 255, 255, 0.6);
             transform: translate(-50%, -50%);
-            transition: width 0.6s, height 0.6s;
+            transition: width 0.7s, height 0.7s;
         }
         
         .ripple:active::after {
-            width: 300px;
-            height: 300px;
+            width: 500px;
+            height: 500px;
         }
         
         /* Stars Background */
@@ -433,1264 +516,481 @@
         
         .star {
             position: absolute;
-            width: 2px;
-            height: 2px;
+            width: 3px;
+            height: 3px;
             background: white;
             border-radius: 50%;
-            animation: twinkle 3s infinite;
+            animation: twinkle 4s infinite;
+            box-shadow: 0 0 6px rgba(255,255,255,0.9);
         }
         
         @keyframes twinkle {
-            0%, 100% { opacity: 0.3; transform: scale(1); }
-            50% { opacity: 1; transform: scale(1.2); }
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.8); }
         }
         
-        /* Back to Top Button */
-        .back-to-top {
-            position: fixed;
-            bottom: 90px;
-            right: 24px;
-            width: 45px;
-            height: 45px;
-            background: linear-gradient(135deg, #005b96, #d4af37);
-            border-radius: 50%;
+        /* Quiz Styles */
+        .quiz-option {
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border: 2px solid #e5e7eb;
+            background: white;
+            color: #1f2937;
+            font-weight: 600;
+            font-size: 1.05rem;
             display: flex;
             align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 18px;
-            cursor: pointer;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s;
-            z-index: 999;
-            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
-            touch-action: manipulation;
+            min-height: 65px;
         }
         
-        @media (min-width: 768px) {
-            .back-to-top {
-                bottom: 100px;
-                right: 32px;
-                width: 50px;
-                height: 50px;
-                font-size: 20px;
-            }
+        .quiz-option:hover:not(.disabled) {
+            border-color: #d4af37;
+            transform: translateX(10px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+            background: linear-gradient(135deg, #fffbf0, white);
         }
         
-        .back-to-top.visible {
-            opacity: 1;
-            visibility: visible;
+        .quiz-option.correct {
+            border-color: #2d6a4f;
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+            color: #065f46;
+            animation: correct-bounce 0.6s;
         }
         
-        .back-to-top:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.6);
+        .quiz-option.correct::before {
+            content: '✓';
+            margin-right: 12px;
+            font-size: 1.8rem;
+            color: #2d6a4f;
         }
         
-        .back-to-top:active {
-            transform: translateY(-2px) scale(0.95);
+        .quiz-option.incorrect {
+            border-color: #dc2626;
+            background: linear-gradient(135deg, #fee2e2, #fecaca);
+            color: #991b1b;
+            animation: shake 0.6s;
         }
         
-        /* Loading Animation Enhancement */
-        @keyframes spin {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
+        .quiz-option.incorrect::before {
+            content: '✗';
+            margin-right: 12px;
+            font-size: 1.8rem;
+            color: #dc2626;
         }
         
-        /* Text Glow */
-        .text-glow {
-            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5),
-                         0 0 20px rgba(212, 175, 55, 0.3),
-                         0 0 30px rgba(212, 175, 55, 0.2);
+        @keyframes correct-bounce {
+            0%, 100% { transform: translateX(0) scale(1); }
+            25% { transform: translateX(10px) scale(1.05); }
+            50% { transform: translateX(-5px) scale(1.02); }
+            75% { transform: translateX(5px) scale(1.03); }
         }
         
-        /* YOUTUBE VIDEO MODAL */
-        .video-modal {
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-15px); }
+            40% { transform: translateX(15px); }
+            60% { transform: translateX(-10px); }
+            80% { transform: translateX(10px); }
+        }
+        
+        .quiz-option.disabled {
+            pointer-events: none;
+            opacity: 0.8;
+        }
+        
+        /* Game Modal */
+        .game-modal {
             display: none;
             position: fixed;
-            z-index: 10003;
+            z-index: 10000;
             left: 0;
             top: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.98);
+            background: rgba(0, 0, 0, 0.94);
             backdrop-filter: blur(20px);
-            animation: fadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            overflow: hidden;
+            animation: fadeIn 0.4s;
         }
         
-        .video-modal.active {
+        .game-modal.active {
             display: flex;
             align-items: center;
             justify-content: center;
+            padding: 20px;
         }
         
-        .video-modal-content {
-            position: relative;
-            width: 90%;
-            max-width: 1200px;
-            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
-            height: 0;
-            border-radius: 1rem;
-            overflow: hidden;
-            box-shadow: 0 0 80px rgba(212, 175, 55, 0.5),
-                        0 20px 60px rgba(0, 0, 0, 0.8);
-            animation: zoomIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        
-        .video-modal iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
+        .game-content {
+            background: linear-gradient(135deg, #ffffff, #f8f9fa);
+            border-radius: 2rem;
+            max-width: 950px;
             width: 100%;
-            height: 100%;
-            border: none;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 2.5rem;
+            position: relative;
+            box-shadow: 0 0 100px rgba(212, 175, 55, 0.5);
+            animation: modal-bounce 0.7s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border: 3px solid rgba(212, 175, 55, 0.4);
         }
         
-        .video-modal-close {
+        @keyframes modal-bounce {
+            0% { transform: scale(0.5) rotate(-10deg); opacity: 0; }
+            50% { transform: scale(1.05) rotate(2deg); }
+            100% { transform: scale(1) rotate(0); opacity: 1; }
+        }
+        
+        .game-close {
             position: absolute;
-            top: 20px;
-            right: 20px;
+            top: 1.5rem;
+            right: 1.5rem;
             width: 50px;
             height: 50px;
-            background: rgba(0, 0, 0, 0.7);
-            backdrop-filter: blur(10px);
-            border: 2px solid rgba(212, 175, 55, 0.5);
             border-radius: 50%;
-            color: #d4af37;
-            font-size: 24px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s;
-            z-index: 10;
+            background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
             display: flex;
             align-items: center;
             justify-content: center;
-        }
-        
-        .video-modal-close:hover {
-            transform: rotate(90deg) scale(1.1);
-            background: rgba(212, 175, 55, 0.2);
-            border-color: #d4af37;
-            box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
-        }
-        
-        .video-play-button {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 80px;
-            height: 80px;
-            background: rgba(212, 175, 55, 0.9);
-            border-radius: 50%;
             cursor: pointer;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 0 30px rgba(212, 175, 55, 0.6),
-                        0 10px 40px rgba(0, 0, 0, 0.4);
-            z-index: 30;
+            transition: all 0.4s;
+            z-index: 10;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
         }
         
-        .video-play-button:hover {
-            transform: scale(1.15);
-            background: #d4af37;
-            box-shadow: 0 0 50px rgba(212, 175, 55, 0.8),
-                        0 15px 60px rgba(0, 0, 0, 0.5);
+        .game-close:hover {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            transform: rotate(270deg) scale(1.15);
+            color: white;
+            box-shadow: 0 8px 25px rgba(239, 68, 68, 0.5);
         }
         
-        .video-play-button::before {
-            content: '';
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            background: rgba(212, 175, 55, 0.3);
-            animation: pulse 2s infinite;
+        /* Treasure Island */
+        .treasure-island {
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
         }
         
-        @keyframes pulse {
-            0%, 100% {
-                transform: scale(1);
-                opacity: 1;
-            }
-            50% {
-                transform: scale(1.5);
-                opacity: 0;
-            }
+        .treasure-island:hover {
+            filter: drop-shadow(0 0 30px #d4af37);
+            transform: scale(1.3);
         }
         
-        .video-play-button i {
-            position: relative;
-            z-index: 1;
-            color: #000;
-            font-size: 32px;
-            margin-left: 4px;
+        .treasure-island.found {
+            filter: drop-shadow(0 0 40px #2d6a4f);
+            animation: pulse-island 2s ease-in-out infinite;
         }
         
-        @media (max-width: 768px) {
-            .video-modal-content {
-                width: 95%;
-            }
-            
-            .video-play-button {
-                width: 60px;
-                height: 60px;
-            }
-            
-            .video-play-button i {
-                font-size: 24px;
-            }
-            
-            .video-modal-close {
-                width: 40px;
-                height: 40px;
-                font-size: 20px;
-                top: 10px;
-                right: 10px;
-            }
+        @keyframes pulse-island {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
         }
         
-        /* ADVANCED CINEMATIC EFFECTS */
-        
-        /* Lens Flare Effect */
-        .lens-flare {
-            position: absolute;
-            width: 200px;
-            height: 200px;
-            background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 70%);
-            border-radius: 50%;
-            filter: blur(40px);
-            opacity: 0;
-            animation: lensFlare 8s infinite;
-            pointer-events: none;
-            z-index: 5;
+        /* Image Comparison */
+        .img-comp-container { 
+            position: relative; 
+            height: 500px; 
+            overflow: hidden; 
+            border-radius: 1.5rem; 
+            cursor: col-resize; 
+            touch-action: none;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.35);
         }
         
-        @keyframes lensFlare {
-            0%, 100% {
-                opacity: 0;
-                transform: translate(-50%, -50%) scale(0.5);
-            }
-            50% {
-                opacity: 0.6;
-                transform: translate(-50%, -50%) scale(1);
-            }
+        .img-comp-img { 
+            position: absolute; 
+            width: 100%; 
+            height: 100%; 
+            overflow: hidden; 
+            transition: width 0.3s ease-out; 
         }
         
-        /* Depth of Field Blur */
-        .depth-blur {
-            filter: blur(2px);
-            transition: filter 0.3s;
+        .img-comp-img img { 
+            display: block; 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
         }
-        
-        .depth-blur.active {
-            filter: blur(0);
-        }
-        
-        /* Color Grading Overlay */
-        .color-grade {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            mix-blend-mode: overlay;
-            opacity: 0.3;
-            z-index: 4;
-        }
-        
-        .color-grade-warm {
-            background: linear-gradient(135deg, 
-                rgba(255, 200, 87, 0.2) 0%,
-                rgba(255, 150, 0, 0.1) 50%,
-                rgba(212, 175, 55, 0.15) 100%);
-        }
-        
-        .color-grade-cool {
-            background: linear-gradient(135deg,
-                rgba(0, 91, 150, 0.15) 0%,
-                rgba(0, 51, 85, 0.1) 50%,
-                rgba(45, 106, 79, 0.12) 100%);
-        }
-        
-        /* Vignette Effect */
-        .vignette {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            box-shadow: inset 0 0 200px rgba(0, 0, 0, 0.8);
-            z-index: 3;
-        }
-        
-        /* Motion Blur on Scroll */
-        .motion-blur {
-            transition: transform 0.1s linear;
-        }
-        
-        /* CINEMATIC EFFECTS */
-        
-        /* Letterbox Bars (Cinematic Bars) */
-        .letterbox-top,
-        .letterbox-bottom {
-            position: fixed;
-            left: 0;
-            width: 100%;
-            background: #000;
-            z-index: 10001;
-            transition: height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        
-        .letterbox-top {
-            top: 0;
-            height: 0;
-        }
-        
-        .letterbox-bottom {
-            bottom: 0;
-            height: 0;
-        }
-        
-        .letterbox-active .letterbox-top,
-        .letterbox-active .letterbox-bottom {
-            height: 5vh;
-        }
-        
-        @media (max-width: 768px) {
-            .letterbox-active .letterbox-top,
-            .letterbox-active .letterbox-bottom {
-                height: 3vh;
-            }
-        }
-        
-        /* Cinematic Fade Transitions */
-        .cinematic-fade {
-            position: fixed;
-            inset: 0;
-            background: #000;
-            z-index: 10002;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        
-        .cinematic-fade.active {
-            opacity: 1;
-            pointer-events: all;
-        }
-        
-        /* Cinematic Text Reveal */
-        .cinematic-text {
-            clip-path: inset(0 100% 0 0);
-            animation: cinematicReveal 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-        }
-        
-        @keyframes cinematicReveal {
-            to {
-                clip-path: inset(0 0% 0 0);
-            }
-        }
-        
-        /* Ken Burns Effect (Video-like Zoom) */
-        .ken-burns {
-            animation: kenBurns 20s ease-in-out infinite alternate;
-        }
-        
-        @keyframes kenBurns {
-            0% {
-                transform: scale(1) translate(0, 0);
-            }
-            100% {
-                transform: scale(1.15) translate(-3%, 3%);
-            }
-        }
-        
-        /* Cinematic Split Screen */
-        .split-screen {
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .split-screen::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.3) 50%, transparent 100%);
-            z-index: 1;
-            pointer-events: none;
-        }
-        
-        /* Film Grain Effect */
-        .film-grain {
-            position: relative;
-        }
-        
-        .film-grain::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
-            pointer-events: none;
-            z-index: 1;
-            mix-blend-mode: overlay;
-        }
-        
-        /* RESPONSIVE IMPROVEMENTS */
         
         /* Mobile Optimizations */
         @media (max-width: 768px) {
-            .mobile-hidden {
-                display: none !important;
-            }
-            
-            .mobile-full-width {
-                width: 100% !important;
-                padding-left: 1rem;
-                padding-right: 1rem;
-            }
-            
-            /* Smaller text on mobile */
-            .text-6xl {
-                font-size: 3rem !important;
-            }
-            
-            .text-5xl {
-                font-size: 2.5rem !important;
-            }
-            
-            .text-4xl {
-                font-size: 2rem !important;
-            }
-            
-            /* Better spacing on mobile */
-            .py-32 {
-                padding-top: 4rem;
-                padding-bottom: 4rem;
-            }
-            
-            /* Disable cursor effects on mobile */
-            .cursor-dot,
-            .cursor-outline {
-                display: none;
-            }
-            
-            /* Gallery grid on mobile */
-            .gallery-item {
-                margin-bottom: 1rem;
-            }
-            
-            /* Flip card improvements for touch */
-            .flip-card {
-                touch-action: manipulation;
-            }
-            
-            /* Better button sizes */
-            .px-10 {
-                padding-left: 1.5rem;
-                padding-right: 1.5rem;
-            }
-            
-            .py-4 {
-                padding-top: 1rem;
-                padding-bottom: 1rem;
-            }
+            .mobile-hidden { display: none !important; }
+            .text-6xl { font-size: 2.75rem !important; }
+            .text-5xl { font-size: 2.25rem !important; }
+            .text-4xl { font-size: 1.875rem !important; }
+            .py-32 { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+            .py-20 { padding-top: 3rem; padding-bottom: 3rem; }
+            .img-comp-container { height: 350px; }
+            .game-content { padding: 1.75rem; max-height: 88vh; border-radius: 1.5rem; }
+            .quiz-option { font-size: 1rem; min-height: 60px; padding: 1rem; }
+            .back-to-top { width: 55px; height: 55px; bottom: 85px; right: 25px; }
         }
         
-        /* Tablet Optimizations */
+        /* Tablet */
         @media (min-width: 769px) and (max-width: 1024px) {
-            .text-6xl {
-                font-size: 4rem !important;
-            }
-            
-            .py-32 {
-                padding-top: 6rem;
-                padding-bottom: 6rem;
-            }
+            .text-6xl { font-size: 3.75rem !important; }
+            .img-comp-container { height: 450px; }
         }
-        
-        /* Touch Device Optimizations */
-        @media (hover: none) and (pointer: coarse) {
-            .hover\:scale-110:hover {
-                transform: scale(1.05);
-            }
-            
-            .gallery-item:hover {
-                transform: translateY(-5px) scale(1.01);
-            }
-            
-            /* Larger touch targets */
-            a, button {
-                min-height: 44px;
-                min-width: 44px;
-            }
-        }
-        
-        /* Smooth Scrolling for Mobile */
-        @media (max-width: 768px) {
-            html {
-                scroll-behavior: smooth;
-                -webkit-overflow-scrolling: touch;
-            }
-            
-            body {
-                -webkit-font-smoothing: antialiased;
-                -moz-osx-font-smoothing: grayscale;
-            }
-        }
-        
-        /* Mobile Menu Improvements */
-        #mobile-menu {
-            animation: slideDown 0.3s ease-out;
-        }
-        
-        #mobile-menu.hidden {
-            animation: slideUp 0.3s ease-out;
-        }
-        
-        @keyframes slideDown {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        @keyframes slideUp {
-            from {
-                opacity: 1;
-                transform: translateY(0);
-            }
-            to {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-        }
-        
-        /* Improved Mobile Menu Items */
-        #mobile-menu a {
-            padding: 1rem;
-            margin: 0.5rem 1rem;
-            border-radius: 0.5rem;
-            transition: all 0.3s;
-            display: block;
-        }
-        
-        #mobile-menu a:active {
-            background: rgba(212, 175, 55, 0.2);
-            transform: scale(0.98);
-        }
-        
-        /* Image Optimization for Mobile */
-        @media (max-width: 768px) {
-            img {
-                max-width: 100%;
-                height: auto;
-            }
-            
-            .img-comp-container {
-                height: 300px;
-            }
-        }
-        
-        /* Better Typography on Mobile */
-        @media (max-width: 768px) {
-            body {
-                font-size: 16px;
-                line-height: 1.6;
-            }
-            
-            h1, h2, h3 {
-                line-height: 1.2;
-            }
-        }
-        
-        /* ADVANCED GRAPHICS & EFFECTS */
-        
-        /* Animated Gradient Background */
-        .animated-gradient {
-            background: linear-gradient(-45deg, #005b96, #003355, #2d6a4f, #d4af37, #005b96);
-            background-size: 400% 400%;
-            animation: gradientShift 15s ease infinite;
-        }
-        
-        @keyframes gradientShift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-        
-        /* 3D Card Effect */
-        .card-3d {
-            transform-style: preserve-3d;
-            transition: transform 0.6s;
-        }
-        
-        .card-3d:hover {
-            transform: rotateY(5deg) rotateX(5deg);
-        }
-        
-        /* Liquid Morphing Effect */
-        .liquid-bg {
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .liquid-bg::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
-            animation: liquid 10s ease-in-out infinite;
+
+        /* Loading Spinner */
+        .loading-spinner {
+            border: 5px solid #f3f4f6;
+            border-top: 5px solid #d4af37;
             border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1.2s linear infinite;
         }
         
-        @keyframes liquid {
-            0%, 100% {
-                transform: translate(0, 0) scale(1);
-            }
-            25% {
-                transform: translate(20%, 10%) scale(1.1);
-            }
-            50% {
-                transform: translate(-10%, 20%) scale(0.9);
-            }
-            75% {
-                transform: translate(10%, -10%) scale(1.05);
-            }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
         
-        /* Neon Glow Text */
-        .neon-text {
-            color: #fff;
-            text-shadow:
-                0 0 5px #d4af37,
-                0 0 10px #d4af37,
-                0 0 15px #d4af37,
-                0 0 20px #d4af37,
-                0 0 35px #d4af37,
-                0 0 40px #d4af37;
-            animation: neonPulse 2s ease-in-out infinite alternate;
+        /* Floating Action */
+        .float-action {
+            animation: float-action 3s ease-in-out infinite;
         }
         
-        @keyframes neonPulse {
-            from {
-                text-shadow:
-                    0 0 5px #d4af37,
-                    0 0 10px #d4af37,
-                    0 0 15px #d4af37,
-                    0 0 20px #d4af37,
-                    0 0 35px #d4af37,
-                    0 0 40px #d4af37;
-            }
-            to {
-                text-shadow:
-                    0 0 2px #d4af37,
-                    0 0 5px #d4af37,
-                    0 0 8px #d4af37,
-                    0 0 12px #d4af37,
-                    0 0 18px #d4af37,
-                    0 0 25px #d4af37;
-            }
+        @keyframes float-action {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
         }
         
-        /* Floating Islands Background */
-        .floating-island {
+        /* Section Divider Wave */
+        .section-wave {
             position: absolute;
-            background: linear-gradient(135deg, rgba(0, 91, 150, 0.3), rgba(45, 106, 79, 0.2));
-            border-radius: 50% 40% 60% 30%;
-            filter: blur(30px);
-            animation: floatIsland 20s infinite ease-in-out;
-        }
-        
-        @keyframes floatIsland {
-            0%, 100% {
-                transform: translate(0, 0) rotate(0deg);
-            }
-            33% {
-                transform: translate(30px, -30px) rotate(120deg);
-            }
-            66% {
-                transform: translate(-20px, 20px) rotate(240deg);
-            }
-        }
-        
-        /* Interactive Timeline */
-        .timeline-container {
-            position: relative;
-            padding: 2rem 0;
-        }
-        
-        .timeline-line {
-            position: absolute;
-            left: 50%;
-            top: 0;
-            bottom: 0;
-            width: 3px;
-            background: linear-gradient(to bottom, #d4af37, #005b96, #2d6a4f);
-            transform: translateX(-50%);
-        }
-        
-        .timeline-dot {
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 20px;
-            height: 20px;
-            background: #d4af37;
-            border-radius: 50%;
-            border: 4px solid #0f1215;
-            box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
-            z-index: 2;
-        }
-        
-        /* Parallax Layers */
-        .parallax-layer {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            will-change: transform;
-        }
-        
-        /* Glitch Effect */
-        .glitch {
-            position: relative;
-        }
-        
-        .glitch::before,
-        .glitch::after {
-            content: attr(data-text);
-            position: absolute;
-            top: 0;
+            bottom: -1px;
             left: 0;
             width: 100%;
-            height: 100%;
-        }
-        
-        .glitch::before {
-            left: 2px;
-            text-shadow: -2px 0 #ff00c1;
-            clip: rect(44px, 450px, 56px, 0);
-            animation: glitch-anim 5s infinite linear alternate-reverse;
-        }
-        
-        .glitch::after {
-            left: -2px;
-            text-shadow: -2px 0 #00fff9, 2px 2px #ff00c1;
-            clip: rect(44px, 450px, 56px, 0);
-            animation: glitch-anim2 1s infinite linear alternate-reverse;
-        }
-        
-        @keyframes glitch-anim {
-            0% { clip: rect(31px, 9999px, 94px, 0); }
-            20% { clip: rect(50px, 9999px, 61px, 0); }
-            40% { clip: rect(19px, 9999px, 84px, 0); }
-            60% { clip: rect(70px, 9999px, 45px, 0); }
-            80% { clip: rect(28px, 9999px, 98px, 0); }
-            100% { clip: rect(65px, 9999px, 32px, 0); }
-        }
-        
-        @keyframes glitch-anim2 {
-            0% { clip: rect(65px, 9999px, 100px, 0); }
-            20% { clip: rect(80px, 9999px, 35px, 0); }
-            40% { clip: rect(25px, 9999px, 90px, 0); }
-            60% { clip: rect(50px, 9999px, 60px, 0); }
-            80% { clip: rect(15px, 9999px, 75px, 0); }
-            100% { clip: rect(70px, 9999px, 40px, 0); }
-        }
-        
-        /* Magnetic Button Effect */
-        .magnetic-button {
-            position: relative;
-            transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
-        }
-        
-        /* Section Dividers */
-        .section-divider {
-            height: 200px;
-            background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.1));
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .section-divider::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background: linear-gradient(to right, transparent, #d4af37, transparent);
-        }
-        
-        /* Floating Elements */
-        .float-element {
-            animation: floatAnimation 6s ease-in-out infinite;
-        }
-        
-        @keyframes floatAnimation {
-            0%, 100% {
-                transform: translateY(0px) rotate(0deg);
-            }
-            50% {
-                transform: translateY(-20px) rotate(5deg);
-            }
-        }
-        
-        /* Number Counter Animation */
-        .counter-number {
-            font-variant-numeric: tabular-nums;
-        }
-        
-        /* Loading Skeleton */
-        .skeleton {
-            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
-            background-size: 200% 100%;
-            animation: skeletonLoading 1.5s ease-in-out infinite;
-        }
-        
-        @keyframes skeletonLoading {
-            0% { background-position: 200% 0; }
-            100% { background-position: -200% 0; }
-        }
-        
-        /* Smooth Reveal Animation */
-        .smooth-reveal {
-            opacity: 0;
-            transform: translateY(50px) scale(0.9);
-            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        
-        .smooth-reveal.active {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
-        
-        /* Glass Card */
-        .glass-card {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(20px) saturate(180%);
-            -webkit-backdrop-filter: blur(20px) saturate(180%);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-        }
-        
-        /* Scroll Snap */
-        @media (min-width: 1024px) {
-            html {
-                scroll-snap-type: y proximity;
-            }
-            
-            section {
-                scroll-snap-align: start;
-            }
-        }
-        
-        /* Performance Optimizations */
-        * {
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-        
-        .will-change-transform {
-            will-change: transform;
-        }
-        
-        .will-change-opacity {
-            will-change: opacity;
-        }
-        
-        /* Advanced Responsive Utilities */
-        @media (max-width: 640px) {
-            .text-responsive {
-                font-size: clamp(1rem, 4vw, 1.5rem);
-            }
-            
-            .heading-responsive {
-                font-size: clamp(1.5rem, 8vw, 3rem);
-            }
-        }
-        
-        /* Print Styles */
-        @media print {
-            .no-print {
-                display: none !important;
-            }
-        }
-        
-        /* Reduced Motion */
-        @media (prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-            }
-        }
-        
-        /* Timeline Responsive */
-        @media (max-width: 768px) {
-            .timeline-line {
-                display: none;
-            }
-            
-            .timeline-dot {
-                display: none;
-            }
-        }
-        
-        /* Counter Responsive */
-        @media (max-width: 640px) {
-            .counter-number {
-                font-size: 2.5rem !important;
-            }
-        }
-        
-        /* Enhanced Image Loading - These are HTML attributes, not CSS */
-        img {
-            max-width: 100%;
-            height: auto;
-        }
-        
-        /* Section Dividers Responsive */
-        @media (max-width: 768px) {
-            .section-divider {
-                height: 100px;
-            }
-        }
-        
-        /* Better Focus States for Accessibility */
-        a:focus,
-        button:focus {
-            outline: 2px solid #d4af37;
-            outline-offset: 2px;
-        }
-        
-        /* Improved Scrollbar for Mobile */
-        @media (max-width: 768px) {
-            ::-webkit-scrollbar {
-                width: 4px;
-            }
-        }
-        
-        /* Loading State Improvements */
-        img {
-            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
-            background-size: 200% 100%;
-            animation: skeletonLoading 1.5s ease-in-out infinite;
-        }
-        
-        img[src] {
-            animation: none;
-            background: transparent;
-        }
-        
-        /* Touch Feedback */
-        @media (hover: none) and (pointer: coarse) {
-            a:active,
-            button:active {
-                opacity: 0.7;
-                transform: scale(0.98);
-            }
+            height: 80px;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 1200 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z' fill='%23f8f5f2'/%3E%3C/svg%3E") no-repeat bottom;
+            background-size: cover;
         }
     </style>
 </head>
-<body class="bg-qn-sand text-gray-800 font-sans selection:bg-qn-gold selection:text-white">
-
-    <!-- CINEMATIC LETTERBOX BARS -->
-    <div class="letterbox-top"></div>
-    <div class="letterbox-bottom"></div>
-    
-    <!-- CINEMATIC FADE TRANSITION -->
-    <div class="cinematic-fade" id="cinematic-fade"></div>
-    
-    <!-- SCROLL PROGRESS BAR -->
+<body class="bg-qn-coal text-white">
+    <!-- Scroll Progress Bar -->
     <div class="scroll-progress" id="scroll-progress"></div>
     
-    <!-- CUSTOM CURSOR (Desktop only) -->
-    <div class="cursor-dot hidden md:block" id="cursor-dot"></div>
-    <div class="cursor-outline hidden md:block" id="cursor-outline"></div>
+    <!-- Custom Cursor (Desktop Only) -->
+    <div class="cursor-dot mobile-hidden" id="cursor-dot"></div>
+    <div class="cursor-outline mobile-hidden" id="cursor-outline"></div>
     
-    <!-- LIGHTBOX -->
-    <div class="lightbox" id="lightbox">
-        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
-        <img id="lightbox-img" src="" alt="">
-    </div>
-    
-    <!-- YOUTUBE VIDEO MODAL -->
-    <div class="video-modal" id="videoModal">
-        <div class="video-modal-close" onclick="closeVideoModal()">
-            <i class="fas fa-times"></i>
-        </div>
-        <div class="video-modal-content">
-            <iframe id="youtube-player" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-        </div>
-    </div>
-
-    <!-- PRELOADER -->
-    <div id="preloader" class="fixed inset-0 bg-[#0a0a0a] z-[9999] flex justify-center items-center transition-opacity duration-700">
-        <div class="text-center">
-            <div class="relative w-24 h-24 mx-auto mb-6">
-                <div class="absolute inset-0 border-t-4 border-qn-gold rounded-full animate-spin"></div>
-                <div class="absolute inset-2 border-r-4 border-white/20 rounded-full animate-spin-slow"></div>
-                <i class="fas fa-dragon absolute inset-0 flex items-center justify-center text-3xl text-qn-gold"></i>
-            </div>
-            <h2 class="text-white text-4xl font-display tracking-[0.3em] font-bold">QUANG NINH</h2>
-            <p class="text-gray-500 text-xs mt-3 tracking-widest uppercase">Vietnam in miniature</p>
-        </div>
-    </div>
-
-    <!-- AUDIO PLAYER -->
-    <audio id="bg-music" loop>
-        <!-- Thay link nhạc MP3 tại đây nếu cần -->
-        <source src="https://docs.google.com/uc?export=download&id=1tWjZkF2z3y4xX5y6z7A8B9C0D1E2F3G" type="audio/mp3"> 
-    </audio>
-    <div onclick="toggleMusic()" class="fixed bottom-8 left-8 z-50 hidden md:flex items-center gap-3 bg-black/40 backdrop-blur-md p-3 rounded-full border border-white/10 pr-6 hover:bg-black/60 transition cursor-pointer group">
-        <div class="w-10 h-10 bg-qn-gold rounded-full flex items-center justify-center text-black shadow-[0_0_15px_rgba(212,175,55,0.4)] group-hover:scale-110 transition">
-            <i id="music-icon" class="fas fa-play"></i>
-        </div>
-        <div>
-            <p class="text-[10px] text-gray-300 uppercase tracking-wider">Soundtrack</p>
-            <p class="text-xs text-white font-bold">Hào Khí Việt Nam</p>
-        </div>
-        <div class="flex items-end gap-[2px] h-5 ml-2 opacity-50" id="music-viz">
-            <div class="music-bar"></div><div class="music-bar" style="animation-delay:0.2s"></div><div class="music-bar" style="animation-delay:0.4s"></div>
-        </div>
-    </div>
-
-    <!-- NAVIGATION -->
-    <nav id="navbar" class="fixed w-full z-40 transition-all duration-500 py-6 text-white">
-        <div class="absolute inset-0 bg-black/80 backdrop-blur-md -z-10 opacity-0 transition-opacity duration-300 shadow-lg" id="nav-bg"></div>
-        <div class="container mx-auto px-6 flex justify-between items-center">
-            <a href="#" class="group">
-                <div class="text-2xl font-bold tracking-widest uppercase border border-white/30 px-5 py-2 group-hover:border-qn-gold group-hover:text-qn-gold transition duration-300">
-                    QN <span class="font-serif normal-case italic text-sm text-gray-400 group-hover:text-white">Discovery</span>
-                </div>
-            </a>
-            <button id="mobile-menu-btn" class="md:hidden text-2xl hover:text-qn-gold transition"><i class="fas fa-bars"></i></button>
-            <div class="hidden md:flex space-x-6 text-xs font-bold tracking-[0.2em] items-center">
-                <a href="#huyen-su" class="hover:text-qn-gold transition py-2 relative group">HUYỀN SỬ<span class="absolute bottom-0 left-0 w-0 h-[2px] bg-qn-gold transition-all duration-300 group-hover:w-full"></span></a>
-                <a href="#thu-vi" class="hover:text-qn-gold transition py-2 relative group">THÚ VỊ<span class="absolute bottom-0 left-0 w-0 h-[2px] bg-qn-gold transition-all duration-300 group-hover:w-full"></span></a>
-                <a href="#y-nghia" class="hover:text-qn-gold transition py-2 relative group">Ý NGHĨA<span class="absolute bottom-0 left-0 w-0 h-[2px] bg-qn-gold transition-all duration-300 group-hover:w-full"></span></a>
-                <a href="#dia-danh" class="hover:text-qn-gold transition py-2 relative group">ĐỊA DANH<span class="absolute bottom-0 left-0 w-0 h-[2px] bg-qn-gold transition-all duration-300 group-hover:w-full"></span></a>
-                <a href="#amthuc" class="hover:text-qn-gold transition py-2 relative group">ẨM THỰC<span class="absolute bottom-0 left-0 w-0 h-[2px] bg-qn-gold transition-all duration-300 group-hover:w-full"></span></a>
-                <a href="#lienhe" class="bg-qn-gold text-black px-6 py-2 rounded-full hover:bg-white transition shadow-[0_0_20px_rgba(212,175,55,0.5)]">LIÊN HỆ</a>
-            </div>
-        </div>
-        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-black/95 backdrop-blur-xl border-t border-gray-800 py-8 text-center space-y-4 h-screen overflow-y-auto">
-            <a href="#huyen-su" class="block text-lg md:text-xl font-display hover:text-qn-gold px-4 py-3" onclick="closeMenu()">
-                <i class="fas fa-book-open mr-3 text-qn-gold"></i> Huyền Sử
-            </a>
-            <a href="#thu-vi" class="block text-lg md:text-xl font-display hover:text-qn-gold px-4 py-3" onclick="closeMenu()">
-                <i class="fas fa-lightbulb mr-3 text-qn-gold"></i> Thú Vị
-            </a>
-            <a href="#y-nghia" class="block text-lg md:text-xl font-display hover:text-qn-gold px-4 py-3" onclick="closeMenu()">
-                <i class="fas fa-leaf mr-3 text-qn-gold"></i> Ý Nghĩa
-            </a>
-            <a href="#dia-danh" class="block text-lg md:text-xl font-display hover:text-qn-gold px-4 py-3" onclick="closeMenu()">
-                <i class="fas fa-map-marker-alt mr-3 text-qn-gold"></i> Địa Danh
-            </a>
-            <a href="#amthuc" class="block text-lg md:text-xl font-display hover:text-qn-gold px-4 py-3" onclick="closeMenu()">
-                <i class="fas fa-utensils mr-3 text-qn-gold"></i> Ẩm Thực
-            </a>
-            <a href="#van-hoa" class="block text-lg md:text-xl font-display hover:text-qn-gold px-4 py-3" onclick="closeMenu()">
-                <i class="fas fa-dragon mr-3 text-qn-gold"></i> Văn Hóa
-            </a>
-            <button onclick="closeMenu(); setTimeout(() => openVideoModal(), 300);" class="block w-full text-lg md:text-xl font-display hover:text-qn-gold text-center px-4 py-3">
-                <i class="fab fa-youtube text-red-500 mr-2"></i> Xem Video
-            </button>
-            <a href="#lienhe" class="block text-lg md:text-xl font-display hover:text-qn-gold px-4 py-3" onclick="closeMenu()">
-                <i class="fas fa-envelope mr-3 text-qn-gold"></i> Liên Hệ
-            </a>
-        </div>
-    </nav>
-
-    <!-- HERO SECTION (Cinematic & Parallax) -->
-    <header class="relative h-screen w-full overflow-hidden flex items-center justify-center bg-black film-grain">
-        <!-- Parallax BG with Ken Burns Effect -->
-        <div class="absolute inset-0 z-0 scale-110 ken-burns">
+    <!-- HERO SECTION with Parallax -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden transform-3d" id="home">
+        <!-- Parallax Background -->
+        <div class="absolute inset-0 z-0" id="hero-bg">
             <img src="https://images.unsplash.com/photo-1528127269322-539801943592?q=80&w=2070&auto=format&fit=crop" 
-                 class="w-full h-full object-cover opacity-70" alt="Ha Long Bay">
-            <!-- Advanced Cinematic Overlays -->
-            <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/60"></div>
-            <div class="absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-black/30"></div>
-            <div class="color-grade color-grade-warm"></div>
-            <div class="vignette"></div>
-            <div class="lens-flare" style="top: 30%; left: 70%; animation-delay: 2s;"></div>
+                 alt="Vịnh Hạ Long" 
+                 class="parallax-bg"
+                 id="hero-image"
+                 loading="eager">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/75 via-black/55 to-black/85"></div>
         </div>
         
-        <!-- Clouds Animation -->
-        <div class="absolute inset-0 z-10 pointer-events-none opacity-60">
-            <div class="cloud cloud-1 animate-cloud-move"></div>
-            <div class="cloud cloud-2 animate-cloud-move"></div>
-            <div class="cloud cloud-3 animate-cloud-move"></div>
-        </div>
-
-        <div class="relative z-20 text-center px-4 max-w-6xl mx-auto tilt-element">
-            <div class="mb-4 md:mb-6 flex items-center justify-center gap-2 md:gap-4 text-qn-gold/80 reveal cinematic-text">
-                <div class="h-[1px] w-8 md:w-16 bg-qn-gold"></div>
-                <span class="text-xs md:text-sm font-bold tracking-[0.2em] md:tracking-[0.4em] uppercase">Việt Nam Thu Nhỏ</span>
-                <div class="h-[1px] w-8 md:w-16 bg-qn-gold"></div>
-            </div>
-            
-            <h1 class="text-5xl sm:text-6xl md:text-[7rem] lg:text-[9rem] font-display font-bold hero-text-shine uppercase leading-none drop-shadow-2xl mb-4 md:mb-8 reveal cinematic-text text-glow float-element" style="animation-delay: 0.2s;">
-                Quang Ninh
+        <!-- Parallax Clouds -->
+        <div class="cloud cloud-1 mobile-hidden parallax-layer" data-speed="0.3"></div>
+        <div class="cloud cloud-2 mobile-hidden parallax-layer" data-speed="0.5"></div>
+        <div class="cloud cloud-3 mobile-hidden parallax-layer" data-speed="0.4"></div>
+        
+        <!-- Hero Content with Parallax -->
+        <div class="relative z-10 text-center px-6 parallax-layer" data-speed="0.2">
+            <h1 class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-display font-bold mb-6 hero-text-shine text-shadow-glow">
+                Quảng Ninh
             </h1>
-            
-            <p class="text-lg sm:text-xl md:text-2xl lg:text-3xl font-hand text-qn-gold italic mb-8 md:mb-12 px-4 reveal cinematic-text" style="animation-delay: 0.4s;">
-                "Nơi đá hóa rồng - Nơi than hóa vàng"
+            <p class="text-xl sm:text-2xl md:text-3xl font-serif italic mb-4 text-white/95 parallax-layer" data-speed="0.15">
+                Kỳ Quan & Huyền Thoại
             </p>
-
-            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 md:gap-6 px-4 reveal cinematic-text" style="animation-delay: 0.6s;">
-                <a href="#huyen-su" class="px-6 md:px-10 py-3 md:py-4 bg-white/10 backdrop-blur-md border border-white/20 rounded-full text-white text-sm md:text-base font-bold hover:bg-qn-gold hover:text-black hover:border-qn-gold transition duration-300 relative overflow-hidden group ripple active:scale-95">
-                    <span class="relative z-10">Bắt đầu hành trình</span>
-                    <span class="absolute inset-0 bg-gradient-to-r from-qn-gold/0 via-qn-gold/50 to-qn-gold/0 transform -translate-x-full group-hover:translate-x-full transition-transform duration-700"></span>
-                </a>
-                <button onclick="openVideoModal()" class="flex items-center gap-3 px-6 md:px-10 py-3 md:py-4 bg-red-600/90 backdrop-blur-md border-2 border-red-500 rounded-full text-white text-sm md:text-base font-bold hover:bg-red-600 hover:border-red-400 transition duration-300 relative overflow-hidden group active:scale-95 shadow-[0_0_30px_rgba(220,38,38,0.5)] hover:shadow-[0_0_40px_rgba(220,38,38,0.7)]">
-                    <span class="relative z-10 flex items-center gap-2">
-                        <i class="fab fa-youtube text-xl"></i>
-                        <span>Xem Video</span>
-                    </span>
-                    <span class="absolute inset-0 bg-gradient-to-r from-red-600/0 via-white/20 to-red-600/0 transform -translate-x-full group-hover:translate-x-full transition-transform duration-700"></span>
-                </button>
-            </div>
-        </div>
-        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 text-white/50 animate-bounce flex flex-col items-center gap-2 z-20 cursor-pointer group" onclick="document.querySelector('#huyen-su').scrollIntoView({behavior: 'smooth'})">
-            <span class="text-[10px] uppercase tracking-[0.3em] group-hover:text-qn-gold transition">Cuộn xuống</span>
-            <i class="fas fa-chevron-down group-hover:scale-125 transition"></i>
-        </div>
-        
-        <!-- Animated Background Elements -->
-        <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-            <div class="absolute top-20 left-10 w-32 h-32 border-2 border-qn-gold/30 rounded-full animate-spin-slow mobile-hidden"></div>
-            <div class="absolute bottom-20 right-10 w-40 h-40 border-2 border-qn-blue/30 rounded-full animate-spin-slow mobile-hidden" style="animation-direction: reverse;"></div>
-            <div class="absolute top-1/2 left-1/4 w-24 h-24 border-2 border-white/20 rounded-full animate-pulse mobile-hidden"></div>
+            <p class="text-base sm:text-lg text-white/75 mb-12 max-w-2xl mx-auto font-light parallax-layer" data-speed="0.1">
+                Hành trình khám phá vùng đất di sản thế giới với parallax 3D và mini games tương tác
+            </p>
             
-            <!-- Floating Islands -->
-            <div class="floating-island" style="width: 200px; height: 200px; top: 15%; right: 10%; animation-delay: 0s; opacity: 0.4;"></div>
-            <div class="floating-island" style="width: 300px; height: 300px; bottom: 20%; left: 5%; animation-delay: 2s; opacity: 0.3;"></div>
-            <div class="floating-island" style="width: 150px; height: 150px; top: 60%; right: 20%; animation-delay: 4s; opacity: 0.5;"></div>
-        </div>
-    </header>
-
-    <!-- SECTION 1: HUYỀN SỬ (Gốm Sứ Style) -->
-    <section id="huyen-su" class="py-16 md:py-32 bg-[#0f1215] text-white relative overflow-hidden ceramic-pattern">
-        <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-transparent to-black/80"></div>
-        <!-- Decorative Ceramic Circles -->
-        <div class="absolute -top-20 -left-20 w-64 h-64 border-[1px] border-qn-gold/20 rounded-full animate-spin-slow mobile-hidden"></div>
-        <div class="absolute top-1/2 -right-32 w-96 h-96 border-[1px] border-qn-blue/20 rounded-full animate-spin-slow mobile-hidden"></div>
-
-        <div class="container mx-auto px-4 md:px-6 relative z-10">
-            <div class="flex flex-col md:flex-row gap-8 md:gap-16 items-center">
-                <div class="md:w-1/2 reveal w-full">
-                    <span class="text-qn-gold font-bold tracking-[0.15em] md:tracking-[0.2em] text-xs md:text-sm uppercase mb-2 block border-l-4 border-qn-gold pl-3">Huyền Sử Ngàn Năm</span>
-                    <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-myth italic mb-6 md:mb-8 leading-tight">
-                        Khi <span class="text-qn-blue">Rồng Mẹ</span> <br class="hidden sm:block"> <span class="text-qn-gold">&</span> Rồng Con Hạ Thế
-                    </h2>
-                    <p class="text-gray-400 text-base md:text-lg font-serif leading-relaxed mb-6 md:mb-8">
-                        Truyền thuyết kể rằng, khi đất nước bị giặc ngoại xâm, Ngọc Hoàng đã sai Rồng Mẹ mang theo đàn Rồng Con xuống hạ giới giúp người Việt đánh giặc. Rồng phun châu nhả ngọc, biến thành muôn ngàn đảo đá ngăn chặn thuyền địch.
-                    </p>
-                    <div class="flex flex-col sm:flex-row gap-4">
-                        <div class="px-4 md:px-6 py-3 md:py-4 border border-white/10 rounded-lg bg-white/5 backdrop-blur-sm flex-1">
-                            <h3 class="text-lg md:text-xl font-bold text-qn-gold">Hạ Long</h3>
-                            <p class="text-xs text-gray-500 mt-1">Nơi Rồng Mẹ đáp xuống</p>
-                        </div>
-                        <div class="px-4 md:px-6 py-3 md:py-4 border border-white/10 rounded-lg bg-white/5 backdrop-blur-sm flex-1">
-                            <h3 class="text-lg md:text-xl font-bold text-qn-blue">Bái Tử Long</h3>
-                            <p class="text-xs text-gray-500 mt-1">Nơi Rồng Con quỳ bái</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="md:w-1/2 relative reveal w-full">
-                    <div class="aspect-[4/5] rounded-t-full overflow-hidden border-4 border-qn-gold/50 relative group shadow-[0_0_50px_rgba(212,175,55,0.15)]">
-                        <img src="https://i.postimg.cc/1g3tCZqP/tai-xuong-(82).jpg" 
-                             class="w-full h-full object-cover transition duration-1000 group-hover:scale-110" alt="Huyền thoại rồng">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
-                        <div class="absolute bottom-4 md:bottom-8 left-0 w-full text-center px-4">
-                            <p class="font-myth text-xl md:text-2xl lg:text-3xl italic text-qn-gold">"Kỳ quan đá dựng giữa trời"</p>
-                        </div>
-                    </div>
-                </div>
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row gap-5 justify-center items-center parallax-layer" data-speed="0.05">
+                <a href="#games" class="magnetic-btn bg-gradient-to-r from-qn-gold to-yellow-600 text-black px-10 py-5 rounded-full font-bold uppercase tracking-wider hover:shadow-2xl hover:scale-110 transition-all ripple flex items-center gap-3 glow">
+                    <i class="fas fa-gamepad text-xl"></i> Chơi Mini Games
+                </a>
+                <a href="#kytuc" class="magnetic-btn glass text-white px-10 py-5 rounded-full font-bold uppercase tracking-wider hover:bg-white/25 transition-all ripple">
+                    <i class="fas fa-compass"></i> Khám Phá Ngay
+                </a>
+            </div>
+            
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-12 left-1/2 -translate-x-1/2 float-action">
+                <i class="fas fa-chevron-down text-white/70 text-4xl"></i>
             </div>
         </div>
     </section>
 
-    <!-- SECTION 2: FUN FACTS (Flip Cards & Marquee) -->
-    <section id="thu-vi" class="py-16 md:py-32 bg-qn-sand relative overflow-hidden">
-        <div class="absolute top-10 left-10 text-[5rem] md:text-[10rem] text-gray-200 font-display font-bold opacity-30 select-none -z-0 mobile-hidden">FACTS</div>
+    <!-- Navigation Menu (Sticky with Glass) -->
+    <nav class="sticky top-0 z-50 glass backdrop-blur-lg border-b border-white/10">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <a href="#home" class="text-2xl font-bold text-qn-gold font-display hover:scale-110 transition-transform">
+                    QN Discovery
+                </a>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex gap-8">
+                    <a href="#home" class="hover:text-qn-gold transition hover:scale-110 transform">Trang Chủ</a>
+                    <a href="#games" class="hover:text-qn-gold transition hover:scale-110 transform">Mini Games</a>
+                    <a href="#kytuc" class="hover:text-qn-gold transition hover:scale-110 transform">Kỷ Lục</a>
+                    <a href="#y-nghia" class="hover:text-qn-gold transition hover:scale-110 transform">Ý Nghĩa</a>
+                    <a href="#amthuc" class="hover:text-qn-gold transition hover:scale-110 transform">Ẩm Thực</a>
+                    <a href="#lienhe" class="hover:text-qn-gold transition hover:scale-110 transform">Liên Hệ</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-2xl hover:text-qn-gold transition">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden flex-col gap-4 mt-4 pb-4">
+                <a href="#home" class="hover:text-qn-gold transition">Trang Chủ</a>
+                <a href="#games" class="hover:text-qn-gold transition">Mini Games</a>
+                <a href="#kytuc" class="hover:text-qn-gold transition">Kỷ Lục</a>
+                <a href="#y-nghia" class="hover:text-qn-gold transition">Ý Nghĩa</a>
+                <a href="#amthuc" class="hover:text-qn-gold transition">Ẩm Thực</a>
+                <a href="#lienhe" class="hover:text-qn-gold transition">Liên Hệ</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MINI GAMES SECTION with Parallax -->
+    <section id="games" class="py-16 md:py-28 bg-gradient-to-b from-qn-dark-blue to-qn-blue relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full opacity-10 mobile-hidden">
+            <div class="absolute top-20 left-20 w-48 h-48 bg-qn-gold rounded-full filter blur-3xl float-element"></div>
+            <div class="absolute bottom-20 right-20 w-56 h-56 bg-qn-green rounded-full filter blur-3xl float-element" style="animation-delay: 1s"></div>
+        </div>
         
-        <div class="container mx-auto px-4 md:px-6 relative z-10">
-            <div class="text-center max-w-3xl mx-auto mb-12 md:mb-20 reveal">
-                <h2 class="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-gray-900 mb-4 md:mb-6">Có Thể Bạn Chưa Biết?</h2>
-                <p class="text-gray-600 text-base md:text-lg px-4">Quảng Ninh ẩn chứa những kỷ lục thú vị mà ngay cả người bản địa cũng bất ngờ.</p>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 parallax" data-speed="0.1">
+                <h2 class="text-4xl sm:text-5xl md:text-6xl font-display font-bold mb-6 text-white text-shadow-glow">
+                    <i class="fas fa-gamepad text-qn-gold mr-4"></i>
+                    Mini Games Tương Tác
+                </h2>
+                <p class="text-xl text-white/85 font-serif italic">Khám phá Quảng Ninh qua trò chơi 3D!</p>
             </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-5xl mx-auto">
+                <!-- Game 1: Treasure Hunt -->
+                <div class="tilt-card bg-white/10 backdrop-blur-lg rounded-2xl p-10 border border-white/20 hover:border-qn-gold transition group cursor-pointer glow parallax" data-speed="0.05" onclick="openTreasureGame()">
+                    <div class="text-center">
+                        <div class="w-28 h-28 mx-auto bg-qn-gold rounded-full flex items-center justify-center mb-8 group-hover:scale-125 transition-transform shadow-2xl">
+                            <i class="fas fa-map-marked-alt text-5xl text-white"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold mb-5 text-white">Khám Phá Vịnh Hạ Long</h3>
+                        <p class="text-white/75 mb-8 text-lg leading-relaxed">Tìm kho báu ẩn giấu trên bản đồ tương tác. Khám phá các hòn đảo và học hỏi về lịch sử!</p>
+                        <button class="bg-qn-gold text-black px-8 py-4 rounded-full font-bold text-lg hover:bg-yellow-500 transition ripple">
+                            <i class="fas fa-play mr-2"></i>Chơi Ngay
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Game 2: Cultural Quiz -->
+                <div class="tilt-card bg-white/10 backdrop-blur-lg rounded-2xl p-10 border border-white/20 hover:border-qn-gold transition group cursor-pointer glow parallax" data-speed="0.05" onclick="openQuizGame()">
+                    <div class="text-center">
+                        <div class="w-28 h-28 mx-auto bg-qn-green rounded-full flex items-center justify-center mb-8 group-hover:scale-125 transition-transform shadow-2xl">
+                            <i class="fas fa-question-circle text-5xl text-white"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold mb-5 text-white">Quiz Văn Hóa Quảng Ninh</h3>
+                        <p class="text-white/75 mb-8 text-lg leading-relaxed">Thử thách kiến thức của bạn về lịch sử, văn hóa và ẩm thực Quảng Ninh qua 10 câu hỏi!</p>
+                        <button class="bg-qn-green text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-green-700 transition ripple">
+                            <i class="fas fa-play mr-2"></i>Chơi Ngay
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section Wave Divider -->
+        <div class="section-wave"></div>
+    </section>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-12 md:mb-16">
+    <!-- SECTION: KỶ LỤC with Parallax -->
+    <section id="kytuc" class="py-24 bg-qn-sand text-gray-900 relative">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-20 parallax" data-speed="0.1">
+                <h2 class="text-5xl sm:text-6xl font-display font-bold mb-6 gradient-text">
+                    Kỷ Lục Ấn Tượng
+                </h2>
+                <p class="text-gray-600 font-serif italic text-xl">Những con số biết nói về Quảng Ninh</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                 <!-- Card 1 -->
-                <div class="flip-card h-64 sm:h-72 md:h-80 w-full reveal cursor-pointer group">
+                <div class="flip-card h-80 w-full parallax cursor-pointer group" data-speed="0.05">
                     <div class="flip-card-inner">
-                        <div class="flip-card-front bg-white flex flex-col items-center justify-center p-4 md:p-6 border border-gray-100 rounded-2xl shadow-lg group-hover:shadow-2xl transition">
-                            <div class="w-16 h-16 bg-blue-50 rounded-full flex items-center justify-center text-qn-blue text-2xl mb-4"><i class="fas fa-city"></i></div>
-                            <h3 class="text-xl font-bold text-gray-800">4 Thành Phố</h3>
-                            <p class="text-gray-400 text-sm mt-2">Kỷ lục Việt Nam</p>
+                        <div class="flip-card-front bg-white flex flex-col items-center justify-center p-8 border border-gray-100 rounded-2xl shadow-lg group-hover:shadow-2xl transition">
+                            <div class="w-24 h-24 bg-blue-50 rounded-full flex items-center justify-center text-qn-blue text-4xl mb-6">
+                                <i class="fas fa-city"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800">4 Thành Phố</h3>
+                            <p class="text-gray-400 text-sm mt-3">Kỷ lục Việt Nam</p>
                         </div>
-                        <div class="flip-card-back bg-gradient-to-br from-qn-blue to-blue-600 text-white flex flex-col items-center justify-center p-6 rounded-2xl">
-                            <h3 class="text-xl font-bold mb-2">Tỉnh duy nhất</h3>
-                            <p class="text-sm leading-relaxed">Hạ Long, Móng Cái, Uông Bí, Cẩm Phả. Chưa kể 2 thị xã Đông Triều & Quảng Yên!</p>
+                        <div class="flip-card-back bg-gradient-to-br from-qn-blue to-blue-600 text-white flex flex-col items-center justify-center p-8 rounded-2xl">
+                            <h3 class="text-2xl font-bold mb-3">Tỉnh duy nhất</h3>
+                            <p class="text-base leading-relaxed">Hạ Long, Móng Cái, Uông Bí, Cẩm Phả. Chưa kể 2 thị xã Đông Triều & Quảng Yên!</p>
                         </div>
                     </div>
                 </div>
+                
                 <!-- Card 2 -->
-                <div class="flip-card h-64 sm:h-72 md:h-80 w-full reveal cursor-pointer group" style="transition-delay: 100ms">
+                <div class="flip-card h-80 w-full parallax cursor-pointer group" data-speed="0.05" style="transition-delay: 0.1s">
                     <div class="flip-card-inner">
-                        <div class="flip-card-front bg-white flex flex-col items-center justify-center p-4 md:p-6 border border-gray-100 rounded-2xl shadow-lg group-hover:shadow-2xl transition">
-                            <div class="w-16 h-16 bg-yellow-50 rounded-full flex items-center justify-center text-yellow-600 text-2xl mb-4"><i class="fas fa-road"></i></div>
-                            <h3 class="text-xl font-bold text-gray-800">Đường Bao Biển</h3>
-                            <p class="text-gray-400 text-sm mt-2">Đẹp nhất Việt Nam</p>
+                        <div class="flip-card-front bg-white flex flex-col items-center justify-center p-8 border border-gray-100 rounded-2xl shadow-lg group-hover:shadow-2xl transition">
+                            <div class="w-24 h-24 bg-yellow-50 rounded-full flex items-center justify-center text-yellow-600 text-4xl mb-6">
+                                <i class="fas fa-road"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800">Đường Bao Biển</h3>
+                            <p class="text-gray-400 text-sm mt-3">Đẹp nhất Việt Nam</p>
                         </div>
-                        <div class="flip-card-back bg-gradient-to-br from-yellow-500 to-qn-gold text-white flex flex-col items-center justify-center p-6 rounded-2xl">
-                            <h3 class="text-xl font-bold mb-2">Ven biển 6 làn xe</h3>
-                            <p class="text-sm leading-relaxed">Tuyến đường bao biển Hạ Long - Cẩm Phả đẹp như tranh vẽ, xuyên qua núi đá vôi.</p>
+                        <div class="flip-card-back bg-gradient-to-br from-yellow-500 to-qn-gold text-white flex flex-col items-center justify-center p-8 rounded-2xl">
+                            <h3 class="text-2xl font-bold mb-3">Ven biển 6 làn xe</h3>
+                            <p class="text-base leading-relaxed">Tuyến đường bao biển Hạ Long - Cẩm Phả đẹp như tranh vẽ, xuyên qua núi đá vôi.</p>
                         </div>
                     </div>
                 </div>
+                
                 <!-- Card 3 -->
-                <div class="flip-card h-64 sm:h-72 md:h-80 w-full reveal cursor-pointer group" style="transition-delay: 200ms">
+                <div class="flip-card h-80 w-full parallax cursor-pointer group" data-speed="0.05" style="transition-delay: 0.2s">
                     <div class="flip-card-inner">
-                        <div class="flip-card-front bg-white flex flex-col items-center justify-center p-4 md:p-6 border border-gray-100 rounded-2xl shadow-lg group-hover:shadow-2xl transition">
-                            <div class="w-16 h-16 bg-green-50 rounded-full flex items-center justify-center text-qn-green text-2xl mb-4"><i class="fas fa-globe-asia"></i></div>
-                            <h3 class="text-xl font-bold text-gray-800">VN Thu Nhỏ</h3>
-                            <p class="text-gray-400 text-sm mt-2">Địa hình đa dạng</p>
+                        <div class="flip-card-front bg-white flex flex-col items-center justify-center p-8 border border-gray-100 rounded-2xl shadow-lg group-hover:shadow-2xl transition">
+                            <div class="w-24 h-24 bg-green-50 rounded-full flex items-center justify-center text-qn-green text-4xl mb-6">
+                                <i class="fas fa-globe-asia"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800">VN Thu Nhỏ</h3>
+                            <p class="text-gray-400 text-sm mt-3">Địa hình đa dạng</p>
                         </div>
-                        <div class="flip-card-back bg-gradient-to-br from-qn-green to-teal-600 text-white flex flex-col items-center justify-center p-6 rounded-2xl">
-                            <h3 class="text-xl font-bold mb-2">Có tất cả!</h3>
-                            <p class="text-sm leading-relaxed">Biển đảo, đồng bằng, trung du, đồi núi, biên giới. Hội tụ đủ sắc thái địa hình VN.</p>
+                        <div class="flip-card-back bg-gradient-to-br from-qn-green to-teal-600 text-white flex flex-col items-center justify-center p-8 rounded-2xl">
+                            <h3 class="text-2xl font-bold mb-3">Có tất cả!</h3>
+                            <p class="text-base leading-relaxed">Biển đảo, đồng bằng, trung du, đồi núi, biên giới. Hội tụ đủ sắc thái địa hình VN.</p>
                         </div>
                     </div>
                 </div>
+                
                 <!-- Card 4 -->
-                <div class="flip-card h-64 sm:h-72 md:h-80 w-full reveal cursor-pointer group" style="transition-delay: 300ms">
+                <div class="flip-card h-80 w-full parallax cursor-pointer group" data-speed="0.05" style="transition-delay: 0.3s">
                     <div class="flip-card-inner">
-                        <div class="flip-card-front bg-white flex flex-col items-center justify-center p-4 md:p-6 border border-gray-100 rounded-2xl shadow-lg group-hover:shadow-2xl transition">
-                            <div class="w-16 h-16 bg-red-50 rounded-full flex items-center justify-center text-red-600 text-2xl mb-4"><i class="fas fa-crown"></i></div>
-                            <h3 class="text-xl font-bold text-gray-800">Vua Hóa Phật</h3>
-                            <p class="text-gray-400 text-sm mt-2">Yên Tử Non Thiêng</p>
+                        <div class="flip-card-front bg-white flex flex-col items-center justify-center p-8 border border-gray-100 rounded-2xl shadow-lg group-hover:shadow-2xl transition">
+                            <div class="w-24 h-24 bg-red-50 rounded-full flex items-center justify-center text-red-600 text-4xl mb-6">
+                                <i class="fas fa-crown"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-800">Vua Hóa Phật</h3>
+                            <p class="text-gray-400 text-sm mt-3">Yên Tử Non Thiêng</p>
                         </div>
-                        <div class="flip-card-back bg-gradient-to-br from-red-800 to-red-600 text-white flex flex-col items-center justify-center p-6 rounded-2xl">
-                            <h3 class="text-xl font-bold mb-2">Trần Nhân Tông</h3>
-                            <p class="text-sm leading-relaxed">Vị vua duy nhất trong lịch sử từ bỏ ngai vàng lên núi Yên Tử tu hành và hóa Phật.</p>
+                        <div class="flip-card-back bg-gradient-to-br from-red-800 to-red-600 text-white flex flex-col items-center justify-center p-8 rounded-2xl">
+                            <h3 class="text-2xl font-bold mb-3">Trần Nhân Tông</h3>
+                            <p class="text-base leading-relaxed">Vị vua duy nhất trong lịch sử từ bỏ ngai vàng lên núi Yên Tử tu hành và hóa Phật.</p>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Fun Fact Marquee (Chữ chạy) -->
-            <div class="bg-qn-blue text-white py-3 overflow-hidden rounded-lg shadow-lg rotate-1 transform hover:rotate-0 transition duration-300">
-                <div class="marquee-content flex gap-12 font-bold tracking-widest text-sm uppercase">
+            <!-- Fun Fact Marquee -->
+            <div class="bg-qn-blue text-white py-4 overflow-hidden rounded-xl shadow-2xl mt-16 parallax" data-speed="0.03">
+                <div class="marquee-content flex gap-16 font-bold tracking-widest text-base uppercase">
                     <span>★ Sân bay tư nhân đầu tiên: Vân Đồn</span>
                     <span>★ Mỏ than lộ thiên sâu nhất ĐNA: Cọc Sáu</span>
                     <span>★ Cáp treo cabin sức chứa lớn nhất thế giới</span>
@@ -1704,47 +1004,50 @@
         </div>
     </section>
 
-    <!-- SECTION 3: TỪ NÂU SANG XANH (Water Ripple Comparison) -->
-    <section id="y-nghia" class="py-16 md:py-32 bg-white relative">
-        <div class="container mx-auto px-4 md:px-6">
-            <div class="flex flex-col lg:flex-row gap-8 md:gap-16 items-center">
-                <!-- Image Comparison Slider -->
-                <div class="lg:w-1/2 reveal w-full">
-                    <div class="img-comp-container shadow-2xl group" id="comparison-container">
+    <!-- SECTION: TỪ NÂU SANG XANH with Parallax -->
+    <section id="y-nghia" class="py-24 bg-white relative">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row gap-16 items-center">
+                <!-- Image Comparison Slider with Parallax -->
+                <div class="lg:w-1/2 w-full parallax" data-speed="0.08">
+                    <div class="img-comp-container group" id="comparison-container">
+                        <div class="img-comp-img" id="img-overlay">
+                            <img src="https://i.postimg.cc/Jyzn6WBF/tai-xuong-(85).jpg" alt="Tương lai xanh" loading="lazy">
+                        </div>
                         <div class="img-comp-img">
-                            <!-- Ảnh Tương Lai (Xanh) - Lớp trên -->
-                            <img src="https://i.postimg.cc/Jyzn6WBF/tai-xuong-(85).jpg" alt="Tương lai xanh">
+                            <img src="https://i.postimg.cc/SXxsTpMh/tai-xuong-(83).jpg" alt="Quá khứ nâu" loading="lazy">
                         </div>
-                        <div class="img-comp-img img-comp-overlay">
-                            <!-- Ảnh Quá Khứ (Nâu) - Lớp dưới -->
-                            <img src="https://i.postimg.cc/SXxsTpMh/tai-xuong-(83).jpg" alt="Quá khứ nâu">
-                        </div>
-                        <!-- Decoration Ripple on Hover -->
-                        <div class="absolute inset-0 pointer-events-none bg-qn-green/20 opacity-0 group-hover:opacity-100 transition duration-700 mix-blend-overlay"></div>
                     </div>
-                    <p class="text-center text-xs text-gray-400 mt-4 italic"><i class="fas fa-mouse-pointer"></i> Di chuột ngang để thấy sự thay đổi</p>
+                    <p class="text-center text-sm text-gray-400 mt-6 italic font-medium">
+                        <i class="fas fa-hand-pointer text-qn-gold"></i> Chạm hoặc kéo để thấy sự thay đổi
+                    </p>
                 </div>
 
-                <div class="lg:w-1/2 reveal w-full">
-                    <h2 class="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-gray-900 mb-6 md:mb-8 leading-tight">
-                        Hành Trình <br> <span class="text-transparent bg-clip-text bg-gradient-to-r from-gray-700 to-qn-green">Từ Nâu Sang Xanh</span>
+                <div class="lg:w-1/2 parallax" data-speed="0.05">
+                    <h2 class="text-5xl md:text-6xl font-display font-bold text-gray-900 mb-10 leading-tight">
+                        Hành Trình <br> 
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-gray-700 to-qn-green">Từ Nâu Sang Xanh</span>
                     </h2>
-                    <p class="text-base md:text-lg text-gray-600 mb-6 leading-relaxed font-serif">
+                    <p class="text-xl text-gray-600 mb-8 leading-relaxed font-serif text-justify">
                         Quảng Ninh từng được biết đến với bụi than đen kịt. Nhưng với tinh thần <strong>"Kỷ luật và Đồng tâm"</strong>, vùng đất này đã trỗi dậy mạnh mẽ. Chúng tôi không lãng quên quá khứ hào hùng của người thợ mỏ, nhưng chúng tôi chọn một tương lai bền vững.
                     </p>
-                    <div class="space-y-4">
-                        <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-lg border border-gray-100">
-                            <div class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-white"><i class="fas fa-hammer"></i></div>
+                    <div class="space-y-5">
+                        <div class="flex items-center gap-5 p-5 bg-gray-50 rounded-xl border border-gray-100 hover:shadow-xl transition parallax" data-speed="0.03">
+                            <div class="w-14 h-14 rounded-full bg-gray-800 flex items-center justify-center text-white flex-shrink-0">
+                                <i class="fas fa-hammer text-xl"></i>
+                            </div>
                             <div>
-                                <span class="block text-gray-800 font-bold">Quá khứ Hào Hùng</span>
-                                <span class="text-xs text-gray-500">Mồ hôi than, tình yêu đất mỏ</span>
+                                <span class="block text-gray-800 font-bold text-lg">Quá khứ Hào Hùng</span>
+                                <span class="text-sm text-gray-500">Mồ hôi than, tình yêu đất mỏ</span>
                             </div>
                         </div>
-                        <div class="flex items-center gap-4 p-4 bg-green-50 rounded-lg border border-green-100">
-                            <div class="w-10 h-10 rounded-full bg-qn-green flex items-center justify-center text-white"><i class="fas fa-leaf"></i></div>
+                        <div class="flex items-center gap-5 p-5 bg-green-50 rounded-xl border border-green-100 hover:shadow-xl transition parallax" data-speed="0.02">
+                            <div class="w-14 h-14 rounded-full bg-qn-green flex items-center justify-center text-white flex-shrink-0">
+                                <i class="fas fa-leaf text-xl"></i>
+                            </div>
                             <div>
-                                <span class="block text-gray-800 font-bold">Tương lai Bền Vững</span>
-                                <span class="text-xs text-gray-500">Du lịch xanh, môi trường sạch</span>
+                                <span class="block text-gray-800 font-bold text-lg">Tương lai Bền Vững</span>
+                                <span class="text-sm text-gray-500">Du lịch xanh, môi trường sạch</span>
                             </div>
                         </div>
                     </div>
@@ -1753,398 +1056,298 @@
         </div>
     </section>
 
-    <!-- SECTION 3.5: ĐỊA DANH NỔI TIẾNG (Timeline Style) -->
-    <section id="dia-danh" class="py-16 md:py-32 bg-gradient-to-b from-white via-qn-sand to-white relative overflow-hidden liquid-bg">
-        <!-- Floating Islands Background -->
-        <div class="floating-island" style="width: 300px; height: 300px; top: 10%; left: 5%; animation-delay: 0s;"></div>
-        <div class="floating-island" style="width: 400px; height: 400px; bottom: 10%; right: 10%; animation-delay: 2s;"></div>
-        <div class="floating-island" style="width: 250px; height: 250px; top: 50%; right: 5%; animation-delay: 4s;"></div>
+    <!-- SECTION: ẨM THỰC with Parallax -->
+    <section id="amthuc" class="py-20 md:py-28 bg-qn-sand text-center relative overflow-hidden">
+        <div class="absolute -right-20 top-20 w-80 h-80 bg-yellow-300 rounded-full mix-blend-multiply filter blur-3xl opacity-20 float-element mobile-hidden"></div>
+        <div class="absolute -left-20 bottom-20 w-80 h-80 bg-blue-300 rounded-full mix-blend-multiply filter blur-3xl opacity-20 float-element mobile-hidden" style="animation-delay: 1.5s"></div>
         
         <div class="container mx-auto px-4 md:px-6 relative z-10">
-            <div class="text-center max-w-3xl mx-auto mb-12 md:mb-20 reveal">
-                <span class="text-qn-gold font-bold tracking-[0.2em] text-xs md:text-sm uppercase mb-2 block">Di Sản Văn Hóa</span>
-                <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold text-gray-900 mb-4 md:mb-6 gradient-text">Địa Danh Nổi Tiếng</h2>
-                <p class="text-gray-600 text-base md:text-lg">Những địa điểm không thể bỏ qua khi đến Quảng Ninh</p>
-            </div>
-
-            <div class="timeline-container max-w-4xl mx-auto">
-                <div class="timeline-line mobile-hidden"></div>
-                
-                <!-- Timeline Item 1 -->
-                <div class="relative mb-12 md:mb-16 reveal smooth-reveal">
-                    <div class="timeline-dot mobile-hidden" style="top: 0;"></div>
-                    <div class="md:flex md:items-center md:gap-8">
-                        <div class="md:w-1/2 md:text-right mb-4 md:mb-0">
-                            <div class="glass-card rounded-2xl p-6 md:p-8 float-element">
-                                <div class="flex items-center gap-4 mb-4 md:justify-end">
-                                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-qn-blue to-blue-600 flex items-center justify-center text-white text-2xl shadow-lg">
-                                        <i class="fas fa-water"></i>
-                                    </div>
-                                    <div class="text-left md:text-right">
-                                        <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mb-1">Vịnh Hạ Long</h3>
-                                        <p class="text-qn-gold font-semibold text-sm">Di sản Thế giới UNESCO</p>
-                                    </div>
-                                </div>
-                                <p class="text-gray-600 text-sm md:text-base leading-relaxed">
-                                    Hơn 1,969 hòn đảo đá vôi kỳ vĩ tạo nên một kiệt tác thiên nhiên. Được UNESCO công nhận 2 lần về giá trị thẩm mỹ và địa chất.
-                                </p>
-                            </div>
-                        </div>
-                        <div class="md:w-1/2 md:pl-8">
-                            <div class="rounded-2xl overflow-hidden shadow-2xl group">
-                                <img src="https://images.unsplash.com/photo-1528127269322-539801943592?q=80&w=2070&auto=format&fit=crop" 
-                                     alt="Vịnh Hạ Long" 
-                                     class="w-full h-64 md:h-80 object-cover transition-transform duration-700 group-hover:scale-110">
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Timeline Item 2 -->
-                <div class="relative mb-12 md:mb-16 reveal smooth-reveal">
-                    <div class="timeline-dot mobile-hidden" style="top: 0;"></div>
-                    <div class="md:flex md:items-center md:gap-8 md:flex-row-reverse">
-                        <div class="md:w-1/2 md:text-left mb-4 md:mb-0">
-                            <div class="glass-card rounded-2xl p-6 md:p-8 float-element">
-                                <div class="flex items-center gap-4 mb-4">
-                                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-qn-green to-teal-600 flex items-center justify-center text-white text-2xl shadow-lg">
-                                        <i class="fas fa-mountain"></i>
-                                    </div>
-                                    <div>
-                                        <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mb-1">Yên Tử</h3>
-                                        <p class="text-qn-gold font-semibold text-sm">Non Thiêng Đất Việt</p>
-                                    </div>
-                                </div>
-                                <p class="text-gray-600 text-sm md:text-base leading-relaxed">
-                                    Nơi Vua Trần Nhân Tông sáng lập Thiền phái Trúc Lâm. Hơn 800 bậc đá dẫn lên đỉnh, nơi có chùa Đồng linh thiêng.
-                                </p>
-                            </div>
-                        </div>
-                        <div class="md:w-1/2 md:pr-8">
-                            <div class="rounded-2xl overflow-hidden shadow-2xl group">
-                                <img src="https://i.postimg.cc/1g3tCZqP/tai-xuong-(82).jpg" 
-                                     alt="Yên Tử" 
-                                     class="w-full h-64 md:h-80 object-cover transition-transform duration-700 group-hover:scale-110">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Timeline Item 3 -->
-                <div class="relative mb-12 md:mb-16 reveal smooth-reveal">
-                    <div class="timeline-dot mobile-hidden" style="top: 0;"></div>
-                    <div class="md:flex md:items-center md:gap-8">
-                        <div class="md:w-1/2 md:text-right mb-4 md:mb-0">
-                            <div class="glass-card rounded-2xl p-6 md:p-8 float-element">
-                                <div class="flex items-center gap-4 mb-4 md:justify-end">
-                                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-yellow-500 to-qn-gold flex items-center justify-center text-white text-2xl shadow-lg">
-                                        <i class="fas fa-umbrella-beach"></i>
-                                    </div>
-                                    <div class="text-left md:text-right">
-                                        <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mb-1">Cô Tô</h3>
-                                        <p class="text-qn-gold font-semibold text-sm">Đảo Ngọc Xanh</p>
-                                    </div>
-                                </div>
-                                <p class="text-gray-600 text-sm md:text-base leading-relaxed">
-                                    Hòn đảo với bãi biển cát trắng tinh khiết, nước biển xanh ngọc. Nơi Bác Hồ từng đến thăm năm 1961.
-                                </p>
-                            </div>
-                        </div>
-                        <div class="md:w-1/2 md:pl-8">
-                            <div class="rounded-2xl overflow-hidden shadow-2xl group">
-                                <img src="https://images.unsplash.com/photo-1528127269322-539801943592?q=80&w=2070&auto=format&fit=crop" 
-                                     alt="Cô Tô" 
-                                     class="w-full h-64 md:h-80 object-cover transition-transform duration-700 group-hover:scale-110">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION 4: FOOD RANDOMIZER & GALLERY -->
-    <section id="amthuc" class="py-16 md:py-24 bg-qn-sand text-center relative overflow-hidden">
-        <div class="absolute -right-20 top-20 w-64 h-64 bg-yellow-300 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob mobile-hidden"></div>
-        <div class="absolute -left-20 bottom-20 w-64 h-64 bg-blue-300 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000 mobile-hidden"></div>
-        
-        <div class="container mx-auto px-4 md:px-6 relative z-10">
-            <h2 class="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-gray-900 mb-4 reveal gradient-text">Tinh Hoa Ẩm Thực</h2>
-            <p class="text-gray-500 font-serif italic mb-8 md:mb-12 text-sm md:text-base">"Ăn một miếng, nhớ cả đời"</p>
+            <h2 class="text-4xl sm:text-5xl md:text-6xl font-display font-bold text-gray-900 mb-6 gradient-text parallax" data-speed="0.1">
+                Tinh Hoa Ẩm Thực
+            </h2>
+            <p class="text-gray-500 font-serif italic mb-12 md:mb-16 text-lg md:text-xl parallax" data-speed="0.08">"Ăn một miếng, nhớ cả đời"</p>
             
-            <div class="max-w-xl mx-auto bg-white rounded-2xl md:rounded-3xl shadow-xl p-6 md:p-8 border border-white/50 reveal glow mb-12 md:mb-16">
-                <i class="fas fa-utensils text-3xl md:text-4xl text-qn-gold mb-3 md:mb-4 animate-bounce"></i>
-                <h3 class="text-xl md:text-2xl font-bold mb-4 md:mb-6 text-gray-800">Hôm nay ăn gì đây?</h3>
+            <div class="max-w-xl mx-auto bg-white rounded-3xl shadow-2xl p-8 md:p-10 border border-white/50 glow mb-16 md:mb-20 parallax" data-speed="0.06">
+                <i class="fas fa-utensils text-4xl md:text-5xl text-qn-gold mb-5 md:mb-6 float-element"></i>
+                <h3 class="text-2xl md:text-3xl font-bold mb-6 md:mb-8 text-gray-800">Hôm nay ăn gì đây?</h3>
                 
-                <div class="h-20 md:h-24 flex items-center justify-center bg-gray-50 rounded-xl md:rounded-2xl mb-6 md:mb-8 border-2 border-dashed border-gray-200 overflow-hidden relative shimmer">
-                    <p id="food-result" class="text-2xl md:text-3xl font-display font-bold text-gray-400 transition-all duration-200 px-2">???</p>
+                <div class="h-24 md:h-28 flex items-center justify-center bg-gray-50 rounded-2xl mb-8 md:mb-10 border-2 border-dashed border-gray-200 overflow-hidden relative shimmer">
+                    <p id="food-result" class="text-3xl md:text-4xl font-display font-bold text-gray-400 transition-all duration-300 px-4">???</p>
                 </div>
 
-                <button onclick="randomFood()" class="w-full bg-gradient-to-r from-qn-blue to-blue-600 text-white py-3 md:py-4 rounded-xl font-bold uppercase tracking-widest text-sm md:text-base hover:shadow-lg hover:scale-[1.02] active:scale-95 transition flex items-center justify-center gap-2 ripple">
-                    <i class="fas fa-random"></i> Quay Ngẫu Nhiên
+                <button onclick="randomFood()" class="w-full bg-gradient-to-r from-qn-blue to-blue-600 text-white py-4 md:py-5 rounded-xl font-bold uppercase tracking-widest text-base md:text-lg hover:shadow-2xl hover:scale-105 active:scale-95 transition flex items-center justify-center gap-3 ripple">
+                    <i class="fas fa-random text-xl"></i> Quay Ngẫu Nhiên
                 </button>
             </div>
             
-            <!-- Image Gallery -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mt-12 md:mt-16 reveal">
-                <div class="gallery-item relative group" onclick="openLightbox('https://i.postimg.cc/1g3tCZqP/tai-xuong-(82).jpg')">
-                    <img src="https://i.postimg.cc/1g3tCZqP/tai-xuong-(82).jpg" alt="Gallery 1" class="w-full h-36 sm:h-44 md:h-48 object-cover">
-                    <div class="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition duration-300 flex items-center justify-center pointer-events-none">
-                        <i class="fas fa-search-plus text-white text-3xl opacity-0 group-hover:opacity-100 transition duration-300 transform group-hover:scale-110"></i>
+            <!-- Image Gallery with Parallax -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mt-16 md:mt-20">
+                <div class="gallery-item relative group parallax" data-speed="0.04" onclick="openLightbox('https://i.postimg.cc/1g3tCZqP/tai-xuong-(82).jpg')">
+                    <img src="https://i.postimg.cc/1g3tCZqP/tai-xuong-(82).jpg" alt="Ẩm thực Quảng Ninh 1" class="w-full h-40 sm:h-48 md:h-56 object-cover" loading="lazy">
+                    <div class="absolute inset-0 bg-black/0 group-hover:bg-black/70 transition duration-300 flex items-center justify-center pointer-events-none">
+                        <i class="fas fa-search-plus text-white text-5xl opacity-0 group-hover:opacity-100 transition duration-300 transform group-hover:scale-150"></i>
                     </div>
                 </div>
-                <div class="gallery-item relative group" onclick="openLightbox('https://i.postimg.cc/Jyzn6WBF/tai-xuong-(85).jpg')">
-                    <img src="https://i.postimg.cc/Jyzn6WBF/tai-xuong-(85).jpg" alt="Gallery 2" class="w-full h-36 sm:h-44 md:h-48 object-cover">
-                    <div class="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition duration-300 flex items-center justify-center pointer-events-none">
-                        <i class="fas fa-search-plus text-white text-3xl opacity-0 group-hover:opacity-100 transition duration-300 transform group-hover:scale-110"></i>
+                <div class="gallery-item relative group parallax" data-speed="0.04" onclick="openLightbox('https://i.postimg.cc/Jyzn6WBF/tai-xuong-(85).jpg')">
+                    <img src="https://i.postimg.cc/Jyzn6WBF/tai-xuong-(85).jpg" alt="Ẩm thực Quảng Ninh 2" class="w-full h-40 sm:h-48 md:h-56 object-cover" loading="lazy">
+                    <div class="absolute inset-0 bg-black/0 group-hover:bg-black/70 transition duration-300 flex items-center justify-center pointer-events-none">
+                        <i class="fas fa-search-plus text-white text-5xl opacity-0 group-hover:opacity-100 transition duration-300 transform group-hover:scale-150"></i>
                     </div>
                 </div>
-                <div class="gallery-item relative group" onclick="openLightbox('https://i.postimg.cc/SXxsTpMh/tai-xuong-(83).jpg')">
-                    <img src="https://i.postimg.cc/SXxsTpMh/tai-xuong-(83).jpg" alt="Gallery 3" class="w-full h-36 sm:h-44 md:h-48 object-cover">
-                    <div class="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition duration-300 flex items-center justify-center pointer-events-none">
-                        <i class="fas fa-search-plus text-white text-3xl opacity-0 group-hover:opacity-100 transition duration-300 transform group-hover:scale-110"></i>
+                <div class="gallery-item relative group parallax" data-speed="0.04" onclick="openLightbox('https://i.postimg.cc/SXxsTpMh/tai-xuong-(83).jpg')">
+                    <img src="https://i.postimg.cc/SXxsTpMh/tai-xuong-(83).jpg" alt="Ẩm thực Quảng Ninh 3" class="w-full h-40 sm:h-48 md:h-56 object-cover" loading="lazy">
+                    <div class="absolute inset-0 bg-black/0 group-hover:bg-black/70 transition duration-300 flex items-center justify-center pointer-events-none">
+                        <i class="fas fa-search-plus text-white text-5xl opacity-0 group-hover:opacity-100 transition duration-300 transform group-hover:scale-150"></i>
                     </div>
                 </div>
-                <div class="gallery-item relative group" onclick="openLightbox('https://images.unsplash.com/photo-1528127269322-539801943592?q=80&w=2070&auto=format&fit=crop')">
-                    <img src="https://images.unsplash.com/photo-1528127269322-539801943592?q=80&w=2070&auto=format&fit=crop" alt="Gallery 4" class="w-full h-36 sm:h-44 md:h-48 object-cover">
-                    <div class="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition duration-300 flex items-center justify-center pointer-events-none">
-                        <i class="fas fa-search-plus text-white text-3xl opacity-0 group-hover:opacity-100 transition duration-300 transform group-hover:scale-110"></i>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION 5: VĂN HÓA & LỄ HỘI (Interactive Cards) -->
-    <section id="van-hoa" class="py-16 md:py-32 bg-[#0f1215] text-white relative overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-b from-black via-[#0f1215] to-black"></div>
-        <div class="ceramic-pattern opacity-30"></div>
-        
-        <div class="container mx-auto px-4 md:px-6 relative z-10">
-            <div class="text-center max-w-3xl mx-auto mb-12 md:mb-20 reveal">
-                <span class="text-qn-gold font-bold tracking-[0.2em] text-xs md:text-sm uppercase mb-2 block">Truyền Thống</span>
-                <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold mb-4 md:mb-6 neon-text">
-                    Văn Hóa & Lễ Hội
-                </h2>
-                <p class="text-gray-400 text-base md:text-lg">Những nét đẹp văn hóa đặc sắc của Đất Mỏ</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
-                <!-- Culture Card 1 -->
-                <div class="group reveal smooth-reveal card-3d">
-                    <div class="glass-card rounded-2xl p-6 md:p-8 h-full hover:scale-105 transition-all duration-500 relative overflow-hidden">
-                        <div class="absolute inset-0 bg-gradient-to-br from-qn-gold/0 to-qn-blue/0 group-hover:from-qn-gold/10 group-hover:to-qn-blue/10 transition-all duration-500"></div>
-                        <div class="relative z-10">
-                            <div class="w-20 h-20 rounded-full bg-gradient-to-br from-qn-gold to-yellow-600 flex items-center justify-center text-3xl mb-6 shadow-[0_0_30px_rgba(212,175,55,0.5)] group-hover:scale-110 transition-transform duration-300">
-                                <i class="fas fa-dragon"></i>
-                            </div>
-                            <h3 class="text-2xl font-bold mb-4 text-qn-gold">Lễ Hội Yên Tử</h3>
-                            <p class="text-gray-300 text-sm md:text-base leading-relaxed mb-4">
-                                Lễ hội kéo dài 3 tháng mùa xuân, thu hút hàng triệu du khách và Phật tử về hành hương. Nơi tôn vinh tinh thần Thiền học Trúc Lâm.
-                            </p>
-                            <div class="flex items-center gap-2 text-xs text-gray-400">
-                                <i class="fas fa-calendar-alt"></i>
-                                <span>Mùa Xuân hàng năm</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Culture Card 2 -->
-                <div class="group reveal smooth-reveal card-3d" style="transition-delay: 0.1s;">
-                    <div class="glass-card rounded-2xl p-6 md:p-8 h-full hover:scale-105 transition-all duration-500 relative overflow-hidden">
-                        <div class="absolute inset-0 bg-gradient-to-br from-qn-blue/0 to-qn-green/0 group-hover:from-qn-blue/10 group-hover:to-qn-green/10 transition-all duration-500"></div>
-                        <div class="relative z-10">
-                            <div class="w-20 h-20 rounded-full bg-gradient-to-br from-qn-blue to-blue-600 flex items-center justify-center text-3xl mb-6 shadow-[0_0_30px_rgba(0,91,150,0.5)] group-hover:scale-110 transition-transform duration-300">
-                                <i class="fas fa-drum"></i>
-                            </div>
-                            <h3 class="text-2xl font-bold mb-4 text-qn-blue">Nghề Than Truyền Thống</h3>
-                            <p class="text-gray-300 text-sm md:text-base leading-relaxed mb-4">
-                                Văn hóa thợ mỏ với những bài ca dao, điệu múa than, lễ hội kỷ niệm ngày truyền thống ngành than Việt Nam. Tinh thần "Kỷ luật và Đồng tâm".
-                            </p>
-                            <div class="flex items-center gap-2 text-xs text-gray-400">
-                                <i class="fas fa-hammer"></i>
-                                <span>12/11 hàng năm</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Culture Card 3 -->
-                <div class="group reveal smooth-reveal card-3d" style="transition-delay: 0.2s;">
-                    <div class="glass-card rounded-2xl p-6 md:p-8 h-full hover:scale-105 transition-all duration-500 relative overflow-hidden">
-                        <div class="absolute inset-0 bg-gradient-to-br from-qn-green/0 to-teal-600/0 group-hover:from-qn-green/10 group-hover:to-teal-600/10 transition-all duration-500"></div>
-                        <div class="relative z-10">
-                            <div class="w-20 h-20 rounded-full bg-gradient-to-br from-qn-green to-teal-600 flex items-center justify-center text-3xl mb-6 shadow-[0_0_30px_rgba(45,106,79,0.5)] group-hover:scale-110 transition-transform duration-300">
-                                <i class="fas fa-anchor"></i>
-                            </div>
-                            <h3 class="text-2xl font-bold mb-4 text-qn-green">Lễ Hội Biển</h3>
-                            <p class="text-gray-300 text-sm md:text-base leading-relaxed mb-4">
-                                Lễ hội tôn vinh văn hóa biển, các nghi lễ cầu ngư, đua thuyền truyền thống. Nét đẹp văn hóa của cư dân vùng biển Quảng Ninh.
-                            </p>
-                            <div class="flex items-center gap-2 text-xs text-gray-400">
-                                <i class="fas fa-water"></i>
-                                <span>Mùa Hè - Thu</span>
-                            </div>
-                        </div>
+                <div class="gallery-item relative group parallax" data-speed="0.04" onclick="openLightbox('https://images.unsplash.com/photo-1528127269322-539801943592?q=80&w=2070&auto=format&fit=crop')">
+                    <img src="https://images.unsplash.com/photo-1528127269322-539801943592?q=80&w=2070&auto=format&fit=crop" alt="Vịnh Hạ Long" class="w-full h-40 sm:h-48 md:h-56 object-cover" loading="lazy">
+                    <div class="absolute inset-0 bg-black/0 group-hover:bg-black/70 transition duration-300 flex items-center justify-center pointer-events-none">
+                        <i class="fas fa-search-plus text-white text-5xl opacity-0 group-hover:opacity-100 transition duration-300 transform group-hover:scale-150"></i>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- SECTION 6: SỐ LIỆU ẤN TƯỢNG (Stats Counter) -->
-    <section id="so-lieu" class="py-16 md:py-32 bg-gradient-to-br from-qn-blue via-qn-dark-blue to-qn-green relative overflow-hidden">
-        <div class="absolute inset-0 bg-black/40"></div>
-        
-        <div class="container mx-auto px-4 md:px-6 relative z-10">
-            <div class="text-center max-w-3xl mx-auto mb-12 md:mb-20 reveal">
-                <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold text-white mb-4 md:mb-6 text-glow">
-                    Quảng Ninh Bằng Số
-                </h2>
-                <p class="text-gray-300 text-base md:text-lg">Những con số ấn tượng về Đất Mỏ</p>
+    <!-- LỜI NGỎ -->
+    <section id="loi-ngo" class="py-24 bg-white text-center relative">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-1 bg-gradient-to-r from-transparent via-qn-gold to-transparent"></div>
+        <div class="container mx-auto px-6 max-w-4xl parallax" data-speed="0.08">
+            <div class="mb-10">
+                <i class="fas fa-quote-left text-6xl text-qn-gold mb-6 opacity-30 block"></i>
+                <p class="text-2xl md:text-3xl font-serif italic text-gray-700 leading-relaxed">
+                    "Cảm ơn bạn đã ghé thăm ngôi nhà nhỏ của Min. Quảng Ninh không chỉ là quê hương, mà là niềm tự hào chảy trong huyết quản. Hy vọng website này đã giúp bạn cảm nhận được một phần hồn thiêng của Đất Mỏ."
+                </p>
+                <i class="fas fa-quote-right text-6xl text-qn-gold mt-6 opacity-30 block text-right"></i>
             </div>
-
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
-                <!-- Stat 1 -->
-                <div class="text-center reveal smooth-reveal">
-                    <div class="glass-card rounded-2xl p-6 md:p-8 hover:scale-110 transition-transform duration-300">
-                        <div class="text-4xl md:text-5xl lg:text-6xl font-bold text-qn-gold mb-2 counter-number" data-count="1969">
-                            0
-                        </div>
-                        <div class="text-sm md:text-base text-gray-300 font-semibold uppercase tracking-wider">
-                            Hòn Đảo
-                        </div>
-                        <p class="text-xs text-gray-400 mt-2">Vịnh Hạ Long</p>
-                    </div>
-                </div>
-
-                <!-- Stat 2 -->
-                <div class="text-center reveal smooth-reveal" style="transition-delay: 0.1s;">
-                    <div class="glass-card rounded-2xl p-6 md:p-8 hover:scale-110 transition-transform duration-300">
-                        <div class="text-4xl md:text-5xl lg:text-6xl font-bold text-qn-gold mb-2 counter-number" data-count="800">
-                            0
-                        </div>
-                        <div class="text-sm md:text-base text-gray-300 font-semibold uppercase tracking-wider">
-                            Bậc Đá
-                        </div>
-                        <p class="text-xs text-gray-400 mt-2">Lên Yên Tử</p>
-                    </div>
-                </div>
-
-                <!-- Stat 3 -->
-                <div class="text-center reveal smooth-reveal" style="transition-delay: 0.2s;">
-                    <div class="glass-card rounded-2xl p-6 md:p-8 hover:scale-110 transition-transform duration-300">
-                        <div class="text-4xl md:text-5xl lg:text-6xl font-bold text-qn-gold mb-2 counter-number" data-count="6">
-                            0
-                        </div>
-                        <div class="text-sm md:text-base text-gray-300 font-semibold uppercase tracking-wider">
-                            Thành Phố
-                        </div>
-                        <p class="text-xs text-gray-400 mt-2">4 TP + 2 TX</p>
-                    </div>
-                </div>
-
-                <!-- Stat 4 -->
-                <div class="text-center reveal smooth-reveal" style="transition-delay: 0.3s;">
-                    <div class="glass-card rounded-2xl p-6 md:p-8 hover:scale-110 transition-transform duration-300">
-                        <div class="text-4xl md:text-5xl lg:text-6xl font-bold text-qn-gold mb-2 counter-number" data-count="2">
-                            0
-                        </div>
-                        <div class="text-sm md:text-base text-gray-300 font-semibold uppercase tracking-wider">
-                            Lần UNESCO
-                        </div>
-                        <p class="text-xs text-gray-400 mt-2">Công nhận</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION 7: LỜI NGỎ (Heartfelt Note with Enhanced Design) -->
-    <section id="loi-ngo" class="py-20 md:py-32 bg-gradient-to-b from-white via-qn-sand to-white text-center relative overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-qn-gold/5 to-transparent"></div>
-        
-        <!-- Decorative Elements -->
-        <div class="absolute top-10 left-1/2 -translate-x-1/2 w-32 h-32 border-2 border-qn-gold/20 rounded-full animate-spin-slow mobile-hidden"></div>
-        <div class="absolute bottom-10 right-10 w-24 h-24 border-2 border-qn-blue/20 rounded-full animate-spin-slow mobile-hidden" style="animation-direction: reverse;"></div>
-        
-        <div class="container mx-auto px-4 md:px-6 max-w-4xl relative z-10">
-            <div class="glass-card rounded-3xl p-8 md:p-12 reveal smooth-reveal">
-                <div class="mb-8">
-                    <div class="flex justify-center mb-6">
-                        <div class="relative">
-                            <div class="absolute inset-0 bg-qn-gold/20 rounded-full blur-xl"></div>
-                            <i class="fas fa-quote-left text-5xl md:text-6xl text-qn-gold relative z-10 opacity-50"></i>
-                        </div>
-                    </div>
-                    
-                    <p class="text-lg md:text-xl lg:text-2xl font-serif italic text-gray-700 leading-relaxed mb-6">
-                        "Cảm ơn bạn đã ghé thăm ngôi nhà nhỏ của Min. Quảng Ninh không chỉ là quê hương, mà là niềm tự hào chảy trong huyết quản. Hy vọng website này đã giúp bạn cảm nhận được một phần <span class="text-qn-gold font-semibold">hồn thiêng của Đất Mỏ</span>."
-                    </p>
-                    
-                    <div class="flex justify-center mt-6">
-                        <div class="relative">
-                            <div class="absolute inset-0 bg-qn-gold/20 rounded-full blur-xl"></div>
-                            <i class="fas fa-quote-right text-5xl md:text-6xl text-qn-gold relative z-10 opacity-50"></i>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="flex items-center justify-center gap-3 mb-8">
-                    <div class="h-[1px] w-8 md:w-16 bg-gradient-to-r from-transparent to-qn-gold"></div>
-                    <span class="font-bold text-qn-coal uppercase tracking-widest text-xs md:text-sm">Min gửi lời tri ân</span>
-                    <div class="h-[1px] w-8 md:w-16 bg-gradient-to-l from-transparent to-qn-gold"></div>
-                </div>
-                
-                <!-- Signature -->
-                <div class="mt-8 pt-8 border-t border-gray-200">
-                    <div class="flex items-center justify-center gap-4">
-                        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-qn-gold to-yellow-600 flex items-center justify-center text-2xl text-white shadow-lg">
-                            <i class="fas fa-heart"></i>
-                        </div>
-                        <div class="text-left">
-                            <p class="font-display font-bold text-gray-900 text-lg">Ngọc Vũ (Min)</p>
-                            <p class="text-sm text-gray-500">Quảng Ninh, Việt Nam</p>
-                        </div>
-                    </div>
-                </div>
+            
+            <div class="flex items-center justify-center gap-4">
+                <div class="h-[2px] w-16 bg-qn-gold"></div>
+                <span class="font-bold text-qn-coal uppercase tracking-widest">Min gửi lời tri ân</span>
+                <div class="h-[2px] w-16 bg-qn-gold"></div>
             </div>
         </div>
     </section>
 
     <!-- CONTACT & FOOTER -->
-    <section id="lienhe" class="bg-[#0a0a0a] text-white pt-20 pb-10 border-t border-white/10">
+    <section id="lienhe" class="bg-[#0a0a0a] text-white pt-24 pb-12 border-t border-white/10">
         <div class="container mx-auto px-6 text-center">
-            <h2 class="text-3xl font-display font-bold mb-8">Kết nối cùng Min</h2>
-            <div class="flex justify-center gap-6 mb-12">
-                <a href="https://www.facebook.com/vu.ngoc.minhh.2025" target="_blank" class="w-12 h-12 rounded-full bg-[#1877F2] flex items-center justify-center hover:scale-110 transition"><i class="fab fa-facebook-f"></i></a>
-                <a href="https://www.tiktok.com/@min_userceuqsrjk23?lang=vi-VN" target="_blank" class="w-12 h-12 rounded-full bg-black border border-gray-700 flex items-center justify-center hover:scale-110 transition"><i class="fab fa-tiktok"></i></a>
-                <a href="https://www.youtube.com/@NGOCVU-nb7ow" target="_blank" class="w-12 h-12 rounded-full bg-[#FF0000] flex items-center justify-center hover:scale-110 transition"><i class="fab fa-youtube"></i></a>
-                <a href="mailto:nvu189681@gmail.com" class="w-12 h-12 rounded-full bg-qn-gold flex items-center justify-center text-black hover:scale-110 transition"><i class="fas fa-envelope"></i></a>
+            <h2 class="text-4xl font-display font-bold mb-10 parallax" data-speed="0.06">Kết nối cùng Min</h2>
+            <div class="flex justify-center gap-8 mb-16 flex-wrap parallax" data-speed="0.04">
+                <a href="https://www.facebook.com/vu.ngoc.minhh.2025" target="_blank" rel="noopener" class="w-16 h-16 rounded-full bg-[#1877F2] flex items-center justify-center hover:scale-150 transition-transform shadow-2xl hover:shadow-blue-500/50" aria-label="Facebook">
+                    <i class="fab fa-facebook-f text-2xl"></i>
+                </a>
+                <a href="https://www.tiktok.com/@min_userceuqsrjk23?lang=vi-VN" target="_blank" rel="noopener" class="w-16 h-16 rounded-full bg-black border-2 border-gray-700 flex items-center justify-center hover:scale-150 transition-transform shadow-2xl hover:shadow-gray-500/50" aria-label="TikTok">
+                    <i class="fab fa-tiktok text-2xl"></i>
+                </a>
+                <a href="https://www.youtube.com/@NGOCVU-nb7ow" target="_blank" rel="noopener" class="w-16 h-16 rounded-full bg-[#FF0000] flex items-center justify-center hover:scale-150 transition-transform shadow-2xl hover:shadow-red-500/50" aria-label="YouTube">
+                    <i class="fab fa-youtube text-2xl"></i>
+                </a>
+                <a href="mailto:nvu189681@gmail.com" class="w-16 h-16 rounded-full bg-qn-gold flex items-center justify-center text-black hover:scale-150 transition-transform shadow-2xl hover:shadow-yellow-500/50" aria-label="Email">
+                    <i class="fas fa-envelope text-2xl"></i>
+                </a>
             </div>
             
-            <p class="text-gray-500 text-sm mb-4">Designed with <i class="fas fa-heart text-red-600 animate-pulse mx-1"></i> by <span class="text-white font-bold">Ngọc Vũ (Min)</span></p>
-            <p class="text-gray-600 text-xs">&copy; 2025 Quang Ninh Discovery. All rights reserved.</p>
+            <p class="text-gray-500 text-base mb-5">Designed with <i class="fas fa-heart text-red-600 animate-pulse mx-1"></i> by <span class="text-white font-bold">Ngọc Vũ (Min)</span></p>
+            <p class="text-gray-600 text-sm">&copy; 2025 Quang Ninh Discovery. All rights reserved.</p>
         </div>
     </section>
 
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox" onclick="if(event.target === this) closeLightbox()">
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <img id="lightbox-img" src="" alt="Lightbox Image">
+    </div>
+
+    <!-- TREASURE HUNT GAME MODAL -->
+    <div class="game-modal" id="treasure-game">
+        <div class="game-content">
+            <div class="game-close" onclick="closeTreasureGame()">
+                <i class="fas fa-times text-2xl"></i>
+            </div>
+            
+            <h2 class="text-4xl font-display font-bold text-center mb-5 text-qn-blue">
+                <i class="fas fa-map-marked-alt text-qn-gold mr-3"></i>
+                Khám Phá Vịnh Hạ Long
+            </h2>
+            <p class="text-center text-gray-600 mb-8 text-lg">Nhấp vào các hòn đảo để khám phá kho báu ẩn giấu!</p>
+            
+            <div class="bg-gradient-to-b from-blue-100 to-blue-50 p-6 rounded-xl mb-8 shadow-lg">
+                <div class="flex justify-between items-center mb-6">
+                    <div class="text-xl font-bold text-qn-blue">
+                        <i class="fas fa-trophy text-qn-gold mr-2"></i>
+                        Điểm: <span id="treasure-score">0</span>
+                    </div>
+                    <div class="text-base text-gray-600">
+                        <i class="fas fa-map-pin mr-2"></i>
+                        Tìm thấy: <span id="treasure-found">0</span>/5
+                    </div>
+                </div>
+                
+                <!-- Treasure Map -->
+                <div class="relative bg-blue-200 rounded-lg p-6 min-h-[350px] md:min-h-[450px]">
+                    <svg viewBox="0 0 800 600" class="w-full h-auto">
+                        <!-- Water Background -->
+                        <rect x="0" y="0" width="800" height="600" fill="#4299e1" opacity="0.3"/>
+                        
+                        <!-- Islands (Clickable) -->
+                        <g class="treasure-island" data-treasure="1" onclick="findTreasure(1)">
+                            <circle cx="200" cy="150" r="50" fill="#2d6a4f" opacity="0.8"/>
+                            <text x="200" y="155" text-anchor="middle" fill="white" font-size="14" font-weight="bold">Đảo Titop</text>
+                        </g>
+                        
+                        <g class="treasure-island" data-treasure="2" onclick="findTreasure(2)">
+                            <circle cx="400" cy="250" r="60" fill="#2d6a4f" opacity="0.8"/>
+                            <text x="400" y="255" text-anchor="middle" fill="white" font-size="14" font-weight="bold">Hang Sửng Sốt</text>
+                        </g>
+                        
+                        <g class="treasure-island" data-treasure="3" onclick="findTreasure(3)">
+                            <circle cx="600" cy="180" r="55" fill="#2d6a4f" opacity="0.8"/>
+                            <text x="600" y="185" text-anchor="middle" fill="white" font-size="14" font-weight="bold">Tuần Châu</text>
+                        </g>
+                        
+                        <g class="treasure-island" data-treasure="4" onclick="findTreasure(4)">
+                            <circle cx="300" cy="400" r="50" fill="#2d6a4f" opacity="0.8"/>
+                            <text x="300" y="405" text-anchor="middle" fill="white" font-size="14" font-weight="bold">Hang Đầu Gỗ</text>
+                        </g>
+                        
+                        <g class="treasure-island" data-treasure="5" onclick="findTreasure(5)">
+                            <circle cx="550" cy="450" r="55" fill="#2d6a4f" opacity="0.8"/>
+                            <text x="550" y="455" text-anchor="middle" fill="white" font-size="12" font-weight="bold">Làng Chài</text>
+                        </g>
+                        
+                        <!-- Decorative Waves -->
+                        <path d="M0,500 Q100,480 200,500 T400,500 T600,500 T800,500" stroke="#005b96" stroke-width="2" fill="none" opacity="0.3"/>
+                        <path d="M0,520 Q100,500 200,520 T400,520 T600,520 T800,520" stroke="#005b96" stroke-width="2" fill="none" opacity="0.2"/>
+                    </svg>
+                </div>
+            </div>
+            
+            <!-- Treasure Info Display -->
+            <div id="treasure-info" class="hidden bg-qn-gold/10 border border-qn-gold rounded-lg p-5">
+                <h3 class="font-bold text-xl text-qn-blue mb-3" id="treasure-title"></h3>
+                <p class="text-gray-700 text-base" id="treasure-description"></p>
+            </div>
+            
+            <div class="text-center mt-8">
+                <button onclick="resetTreasureGame()" class="bg-qn-blue text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-blue-700 transition">
+                    <i class="fas fa-redo mr-2"></i>Chơi Lại
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- QUIZ GAME MODAL -->
+    <div class="game-modal" id="quiz-game">
+        <div class="game-content">
+            <div class="game-close" onclick="closeQuizGame()">
+                <i class="fas fa-times text-2xl"></i>
+            </div>
+            
+            <h2 class="text-4xl font-display font-bold text-center mb-5 text-qn-green">
+                <i class="fas fa-question-circle text-qn-gold mr-3"></i>
+                Quiz Văn Hóa Quảng Ninh
+            </h2>
+            
+            <div class="bg-gradient-to-r from-qn-green/10 to-qn-blue/10 p-5 rounded-xl mb-8 shadow-lg">
+                <div class="flex justify-between items-center">
+                    <div class="text-xl font-bold text-qn-green">
+                        <i class="fas fa-star text-qn-gold mr-2"></i>
+                        Điểm: <span id="quiz-score">0</span>/<span id="quiz-total">10</span>
+                    </div>
+                    <div class="text-base text-gray-600">
+                        Câu <span id="quiz-current">1</span>/10
+                    </div>
+                </div>
+                
+                <!-- Progress Bar -->
+                <div class="w-full bg-gray-200 rounded-full h-4 mt-5">
+                    <div id="quiz-progress" class="bg-qn-green h-4 rounded-full transition-all duration-300" style="width: 10%"></div>
+                </div>
+            </div>
+            
+            <!-- Question Display -->
+            <div id="quiz-question-container">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6" id="quiz-question"></h3>
+                <div id="quiz-options" class="space-y-4"></div>
+            </div>
+            
+            <!-- Result Display -->
+            <div id="quiz-result" class="hidden text-center">
+                <div class="text-7xl mb-6" id="quiz-result-icon"></div>
+                <h3 class="text-3xl font-bold mb-4" id="quiz-result-title"></h3>
+                <p class="text-gray-600 mb-8 text-lg" id="quiz-result-message"></p>
+                <button onclick="resetQuizGame()" class="bg-qn-green text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-green-700 transition">
+                    <i class="fas fa-redo mr-2"></i>Chơi Lại
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- STARS BACKGROUND -->
-    <div class="stars" id="stars"></div>
+    <div class="stars mobile-hidden" id="stars"></div>
     
     <!-- BACK TO TOP BUTTON -->
     <div class="back-to-top" id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
         <i class="fas fa-arrow-up"></i>
     </div>
     
-    <!-- CALL BUTTON (Mobile Optimized) -->
-    <a href="tel:0911513118" class="fixed bottom-6 md:bottom-8 right-6 md:right-8 z-50 w-14 h-14 md:w-16 md:h-16 bg-green-500 rounded-full flex items-center justify-center text-white shadow-[0_0_20px_rgba(34,197,94,0.6)] hover:scale-110 active:scale-95 transition animate-bounce border-2 md:border-4 border-[#0a0a0a]">
-        <i class="fas fa-phone text-xl md:text-2xl"></i>
+    <!-- CALL BUTTON -->
+    <a href="tel:0911513118" class="fixed bottom-6 md:bottom-8 right-6 md:right-8 z-50 w-16 h-16 md:w-18 md:h-18 bg-green-500 rounded-full flex items-center justify-center text-white shadow-[0_0_30px_rgba(34,197,94,0.8)] hover:scale-150 active:scale-95 transition-all float-action border-3 md:border-4 border-[#0a0a0a]" aria-label="Call">
+        <i class="fas fa-phone text-2xl md:text-3xl"></i>
     </a>
 
     <!-- SCRIPTS -->
     <script>
+        // ==================== GSAP PARALLAX SETUP ====================
+        
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // Hero Parallax
+        gsap.to("#hero-image", {
+            yPercent: 30,
+            ease: "none",
+            scrollTrigger: {
+                trigger: "#home",
+                start: "top top",
+                end: "bottom top",
+                scrub: true
+            }
+        });
+        
+        // Parallax Elements
+        document.querySelectorAll('.parallax').forEach(elem => {
+            const speed = elem.dataset.speed || 0.5;
+            gsap.to(elem, {
+                yPercent: -50 * speed,
+                ease: "none",
+                scrollTrigger: {
+                    trigger: elem,
+                    start: "top bottom",
+                    end: "bottom top",
+                    scrub: true
+                }
+            });
+        });
+        
+        // Parallax Layers
+        document.querySelectorAll('.parallax-layer').forEach(layer => {
+            const speed = layer.dataset.speed || 0.5;
+            gsap.to(layer, {
+                y: (i, target) => -ScrollTrigger.maxScroll(window) * speed,
+                ease: "none",
+                scrollTrigger: {
+                    start: 0,
+                    end: "max",
+                    invalidateOnRefresh: true,
+                    scrub: 0
+                }
+            });
+        });
+        
+        // ==================== UTILITY FUNCTIONS ====================
+        
         // Scroll Progress Bar
         window.addEventListener('scroll', () => {
             const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
@@ -2153,66 +1356,122 @@
             document.getElementById('scroll-progress').style.width = scrollPercentage + '%';
         });
         
-        // Custom Cursor
-        const cursorDot = document.getElementById('cursor-dot');
-        const cursorOutline = document.getElementById('cursor-outline');
-        let cursorX = 0, cursorY = 0;
-        let outlineX = 0, outlineY = 0;
-        
-        document.addEventListener('mousemove', (e) => {
-            cursorX = e.clientX;
-            cursorY = e.clientY;
-            cursorDot.style.left = cursorX + 'px';
-            cursorDot.style.top = cursorY + 'px';
-        });
-        
-        function animateOutline() {
-            outlineX += (cursorX - outlineX) * 0.1;
-            outlineY += (cursorY - outlineY) * 0.1;
-            cursorOutline.style.left = outlineX - 20 + 'px';
-            cursorOutline.style.top = outlineY - 20 + 'px';
-            requestAnimationFrame(animateOutline);
-        }
-        animateOutline();
-        
-        // Hover effects on interactive elements
-        const interactiveElements = document.querySelectorAll('a, button, .gallery-item, .flip-card');
-        interactiveElements.forEach(el => {
-            el.addEventListener('mouseenter', () => {
-                cursorDot.classList.add('hover');
-                cursorOutline.classList.add('hover');
-            });
-            el.addEventListener('mouseleave', () => {
-                cursorDot.classList.remove('hover');
-                cursorOutline.classList.remove('hover');
-            });
-        });
-        
-        // Floating Particles Background
-        function createParticle() {
-            const particle = document.createElement('div');
-            particle.classList.add('particle');
-            const size = Math.random() * 6 + 2;
-            particle.style.width = size + 'px';
-            particle.style.height = size + 'px';
-            particle.style.left = Math.random() * 100 + '%';
-            particle.style.background = Math.random() > 0.5 ? '#d4af37' : '#005b96';
-            particle.style.boxShadow = `0 0 ${size * 2}px ${Math.random() > 0.5 ? '#d4af37' : '#005b96'}`;
-            particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
-            document.body.appendChild(particle);
+        // Custom Cursor (Desktop Only)
+        if (window.innerWidth >= 1024) {
+            const cursorDot = document.getElementById('cursor-dot');
+            const cursorOutline = document.getElementById('cursor-outline');
+            let cursorX = 0, cursorY = 0;
+            let outlineX = 0, outlineY = 0;
             
-            setTimeout(() => {
-                particle.remove();
-            }, 20000);
+            document.addEventListener('mousemove', (e) => {
+                cursorX = e.clientX;
+                cursorY = e.clientY;
+                if (cursorDot) {
+                    cursorDot.style.left = cursorX + 'px';
+                    cursorDot.style.top = cursorY + 'px';
+                }
+            });
+            
+            function animateOutline() {
+                outlineX += (cursorX - outlineX) * 0.15;
+                outlineY += (cursorY - outlineY) * 0.15;
+                if (cursorOutline) {
+                    cursorOutline.style.left = outlineX - 25 + 'px';
+                    cursorOutline.style.top = outlineY - 25 + 'px';
+                }
+                requestAnimationFrame(animateOutline);
+            }
+            animateOutline();
+            
+            // Hover effects
+            const interactiveElements = document.querySelectorAll('a, button, .gallery-item, .flip-card, .treasure-island, .quiz-option');
+            interactiveElements.forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    if (cursorDot) cursorDot.classList.add('hover');
+                    if (cursorOutline) cursorOutline.classList.add('hover');
+                });
+                el.addEventListener('mouseleave', () => {
+                    if (cursorDot) cursorDot.classList.remove('hover');
+                    if (cursorOutline) cursorOutline.classList.remove('hover');
+                });
+            });
         }
         
-        // Create particles periodically
-        setInterval(createParticle, 2000);
-        for(let i = 0; i < 10; i++) {
-            setTimeout(() => createParticle(), i * 500);
+        // Gold Dust Effect (Desktop Only)
+        if (window.innerWidth >= 1024) {
+            document.addEventListener('mousemove', function(e) {
+                if(Math.random() > 0.78) {
+                    let particle = document.createElement('span');
+                    particle.classList.add('gold-particle');
+                    particle.style.left = e.clientX + 'px';
+                    particle.style.top = e.clientY + 'px';
+                    
+                    let size = Math.random() * 8;
+                    particle.style.width = 5 + size + 'px';
+                    particle.style.height = 5 + size + 'px';
+                    
+                    document.body.appendChild(particle);
+                    setTimeout(() => particle.remove(), 1500);
+                }
+            });
+        }
+
+        // Create Stars
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            if (!starsContainer) return;
+            const starCount = window.innerWidth >= 768 ? 150 : 75;
+            
+            for(let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 4 + 's';
+                star.style.animationDuration = (Math.random() * 4 + 2) + 's';
+                starsContainer.appendChild(star);
+            }
         }
         
-        // Lightbox Functions
+        // Back to Top
+        window.addEventListener('scroll', () => {
+            const backToTop = document.getElementById('backToTop');
+            if(window.scrollY > 400) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+        
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                mobileMenu.classList.toggle('flex');
+            });
+            
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenu.classList.remove('flex');
+                });
+            });
+        }
+        
+        // Flip Card Touch Support
+        if ('ontouchstart' in window) {
+            document.querySelectorAll('.flip-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    this.classList.toggle('flipped');
+                });
+            });
+        }
+        
+        // ==================== LIGHTBOX ====================
+        
         function openLightbox(imgSrc) {
             const lightbox = document.getElementById('lightbox');
             const lightboxImg = document.getElementById('lightbox-img');
@@ -2227,579 +1486,335 @@
             document.body.style.overflow = 'auto';
         }
         
-        document.getElementById('lightbox').addEventListener('click', function(e) {
-            if(e.target === this) {
-                closeLightbox();
-            }
-        });
-        
-        // YouTube Video Modal Functions
-        const videoId = 'xdjTOWBowrA'; // Extract from URL: http://www.youtube.com/watch?v=xdjTOWBowrA
-        
-        function openVideoModal() {
-            const modal = document.getElementById('videoModal');
-            const iframe = document.getElementById('youtube-player');
-            iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
-            modal.classList.add('active');
-            document.body.style.overflow = 'hidden';
-            activateLetterbox(); // Add cinematic letterbox when video opens
-        }
-        
-        function closeVideoModal() {
-            const modal = document.getElementById('videoModal');
-            const iframe = document.getElementById('youtube-player');
-            iframe.src = ''; // Stop video playback
-            modal.classList.remove('active');
-            document.body.style.overflow = 'auto';
-            deactivateLetterbox(); // Remove letterbox when video closes
-        }
-        
-        document.getElementById('videoModal').addEventListener('click', function(e) {
-            if(e.target === this || e.target.closest('.video-modal-close')) {
-                closeVideoModal();
-            }
-        });
-        
         document.addEventListener('keydown', function(e) {
-            if(e.key === 'Escape') {
-                closeLightbox();
-                closeVideoModal();
-            }
+            if(e.key === 'Escape') closeLightbox();
         });
         
-        // Gold Dust Effect
-        document.addEventListener('mousemove', function(e) {
-            if(Math.random() > 0.7) { // Reduce frequency for better performance
-                let body = document.querySelector('body');
-                let particle = document.createElement('span');
-                particle.classList.add('gold-particle');
-                let x = e.clientX;
-                let y = e.clientY;
-                particle.style.left = x + 'px';
-                particle.style.top = y + 'px';
-                
-                // Random size variation
-                let size = Math.random() * 5;
-                particle.style.width = 2 + size + 'px';
-                particle.style.height = 2 + size + 'px';
-                
-                body.appendChild(particle);
-                
-                setTimeout(() => {
-                    particle.remove();
-                }, 1000);
-            }
-        });
-
-        // Create Stars Background
-        function createStars() {
-            const starsContainer = document.getElementById('stars');
-            const starCount = 100;
-            
-            for(let i = 0; i < starCount; i++) {
-                const star = document.createElement('div');
-                star.classList.add('star');
-                star.style.left = Math.random() * 100 + '%';
-                star.style.top = Math.random() * 100 + '%';
-                star.style.animationDelay = Math.random() * 3 + 's';
-                star.style.animationDuration = (Math.random() * 3 + 2) + 's';
-                starsContainer.appendChild(star);
-            }
-        }
+        // ==================== IMAGE COMPARISON ====================
         
-        // Back to Top Button
-        window.addEventListener('scroll', () => {
-            const backToTop = document.getElementById('backToTop');
-            if(window.scrollY > 300) {
-                backToTop.classList.add('visible');
-            } else {
-                backToTop.classList.remove('visible');
-            }
-        });
-        
-        // CINEMATIC EFFECTS
-        
-        // Letterbox Bars Animation
-        function activateLetterbox() {
-            document.body.classList.add('letterbox-active');
-        }
-        
-        function deactivateLetterbox() {
-            document.body.classList.remove('letterbox-active');
-        }
-        
-        // Activate letterbox on load for cinematic intro
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                activateLetterbox();
-                setTimeout(() => {
-                    deactivateLetterbox();
-                }, 3000);
-            }, 1500);
-        });
-        
-        // Optional: Activate letterbox on section changes
-        let lastSection = '';
-        window.addEventListener('scroll', () => {
-            const sections = document.querySelectorAll('section[id], header');
-            const scrollPos = window.scrollY + window.innerHeight / 2;
-            
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                const sectionHeight = section.offsetHeight;
-                const sectionId = section.getAttribute('id') || 'hero';
-                
-                if(scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
-                    if(lastSection !== sectionId && sectionId === 'huyen-su') {
-                        // Activate letterbox for cinematic sections
-                        activateLetterbox();
-                        setTimeout(deactivateLetterbox, 2000);
-                    }
-                    lastSection = sectionId;
-                }
-            });
-        });
-        
-        // Cinematic Fade Transition
-        function cinematicFadeIn(callback) {
-            const fade = document.getElementById('cinematic-fade');
-            fade.classList.add('active');
-            setTimeout(() => {
-                if(callback) callback();
-                setTimeout(() => {
-                    fade.classList.remove('active');
-                }, 500);
-            }, 500);
-        }
-        
-        // Preloader with Cinematic Intro
-        window.onload = function() {
-            createStars();
-            
-            // Cinematic intro sequence
-            setTimeout(() => {
-                cinematicFadeIn(() => {
-                    const pre = document.getElementById('preloader');
-                    pre.style.opacity = '0';
-                    setTimeout(() => { 
-                        pre.style.display = 'none';
-                        activateLetterbox();
-                        setTimeout(deactivateLetterbox, 2000);
-                    }, 700);
-                });
-            }, 1500);
-            
-            initComparison();
-        }
-
-        // Music Toggle
-        const audio = document.getElementById('bg-music');
-        const musicIcon = document.getElementById('music-icon');
-        const musicViz = document.getElementById('music-viz');
-        let isPlaying = false; 
-
-        function toggleMusic() {
-            if (isPlaying) {
-                audio.pause();
-                musicIcon.className = "fas fa-play";
-                musicViz.style.opacity = "0.2";
-            } else {
-                audio.play();
-                musicIcon.className = "fas fa-pause";
-                musicViz.style.opacity = "1";
-            }
-            isPlaying = !isPlaying;
-        }
-
-        // Scroll Reveal
-        window.addEventListener('scroll', reveal);
-        function reveal() {
-            var reveals = document.querySelectorAll('.reveal');
-            for(var i=0; i<reveals.length; i++) {
-                var windowHeight = window.innerHeight;
-                var elementTop = reveals[i].getBoundingClientRect().top;
-                if(elementTop < windowHeight - 100) {
-                    reveals[i].classList.add('active');
-                }
-            }
-            
-            // Navbar Glass Effect
-            const nav = document.getElementById('navbar');
-            const navBg = document.getElementById('nav-bg');
-            if(window.scrollY > 50) {
-                navBg.classList.remove('opacity-0');
-                nav.classList.add('py-3'); nav.classList.remove('py-6');
-            } else {
-                navBg.classList.add('opacity-0');
-                nav.classList.add('py-6'); nav.classList.remove('py-3');
-            }
-        }
-
-        // Enhanced Mobile Menu with Animations
-        const menuBtn = document.getElementById('mobile-menu-btn');
-        const menu = document.getElementById('mobile-menu');
-        
-        function toggleMenu() {
-            menu.classList.toggle('hidden');
-            // Prevent body scroll when menu is open
-            if(!menu.classList.contains('hidden')) {
-                document.body.style.overflow = 'hidden';
-            } else {
-                document.body.style.overflow = 'auto';
-            }
-        }
-        
-        menuBtn.addEventListener('click', toggleMenu);
-        
-        function closeMenu() { 
-            menu.classList.add('hidden');
-            document.body.style.overflow = 'auto';
-        }
-        
-        // Close menu when clicking outside
-        document.addEventListener('click', (e) => {
-            if(!menu.classList.contains('hidden') && 
-               !menu.contains(e.target) && 
-               !menuBtn.contains(e.target)) {
-                closeMenu();
-            }
-        });
-        
-        // Close menu on ESC key
-        document.addEventListener('keydown', (e) => {
-            if(e.key === 'Escape' && !menu.classList.contains('hidden')) {
-                closeMenu();
-            }
-        });
-        
-        // Touch gestures for mobile menu
-        let touchStartY = 0;
-        let touchEndY = 0;
-        
-        menu.addEventListener('touchstart', (e) => {
-            touchStartY = e.changedTouches[0].screenY;
-        });
-        
-        menu.addEventListener('touchend', (e) => {
-            touchEndY = e.changedTouches[0].screenY;
-            // Swipe down to close
-            if(touchStartY - touchEndY < -100) {
-                closeMenu();
-            }
-        });
-        
-        // Improve mobile menu icon animation
-        menuBtn.addEventListener('click', () => {
-            const icon = menuBtn.querySelector('i');
-            if(menu.classList.contains('hidden')) {
-                icon.className = 'fas fa-bars';
-            } else {
-                icon.className = 'fas fa-times';
-            }
-        });
-
-        // Food Randomizer
-        const foods = ["Chả Mực Giã Tay", "Bún Bề Bề", "Sữa Chua Trân Châu", "Gà Đồi Tiên Yên", "Sá Sùng Quan Lạn", "Sam Biển 7 Món", "Bánh Gật Gù", "Ruốc Lỗ Xào Me"];
-        function randomFood() {
-            const el = document.getElementById('food-result');
-            let count = 0;
-            const interval = setInterval(() => {
-                el.innerText = foods[Math.floor(Math.random() * foods.length)];
-                el.classList.remove('text-qn-blue'); el.classList.add('text-gray-400');
-                count++;
-                if(count > 15) {
-                    clearInterval(interval);
-                    el.classList.remove('text-gray-400'); el.classList.add('text-qn-blue');
-                }
-            }, 80);
-        }
-
-        // Image Comparison Logic
         function initComparison() {
             const container = document.getElementById('comparison-container');
-            const overlay = container.querySelector('.img-comp-overlay');
+            if (!container) return;
             
-            const compare = (e) => {
-                const rect = container.getBoundingClientRect();
-                let x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
-                if (x < 0) x = 0;
-                if (x > rect.width) x = rect.width;
-                overlay.style.width = x + "px";
+            const overlay = document.getElementById('img-overlay');
+            let isDragging = false;
+            
+            function slide(x) {
+                const containerRect = container.getBoundingClientRect();
+                let position = ((x - containerRect.left) / containerRect.width) * 100;
+                if (position < 0) position = 0;
+                if (position > 100) position = 100;
+                overlay.style.width = position + '%';
             }
-
-            container.addEventListener('mousemove', compare);
-            container.addEventListener('touchmove', compare);
-        }
-        
-        // GSAP Animations
-        if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-            gsap.registerPlugin(ScrollTrigger);
             
-            // Hero parallax effect
-            gsap.to('.tilt-element', {
-                y: -100,
-                scrollTrigger: {
-                    trigger: 'header',
-                    start: 'top top',
-                    end: 'bottom top',
-                    scrub: 1
+            container.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                slide(e.clientX);
+            });
+            
+            document.addEventListener('mousemove', (e) => {
+                if (isDragging) slide(e.clientX);
+            });
+            
+            document.addEventListener('mouseup', () => {
+                isDragging = false;
+            });
+            
+            container.addEventListener('touchstart', (e) => {
+                isDragging = true;
+                slide(e.touches[0].clientX);
+            });
+            
+            container.addEventListener('touchmove', (e) => {
+                if (isDragging) {
+                    e.preventDefault();
+                    slide(e.touches[0].clientX);
                 }
             });
             
-            // Floating elements animation
-            gsap.to('.flip-card', {
-                y: -20,
-                rotation: 2,
-                scrollTrigger: {
-                    trigger: '#thu-vi',
-                    start: 'top center',
-                    toggleActions: 'play none none reverse'
-                },
-                stagger: 0.1
+            container.addEventListener('touchend', () => {
+                isDragging = false;
             });
             
-            // Text reveal animations
-            gsap.utils.toArray('.reveal').forEach((element, index) => {
-                gsap.from(element, {
-                    opacity: 0,
-                    y: 50,
-                    duration: 1,
-                    scrollTrigger: {
-                        trigger: element,
-                        start: 'top 80%',
-                        toggleActions: 'play none none reverse'
-                    },
-                    delay: index * 0.1
-                });
-            });
-            
-            // Marquee speed control
-            gsap.to('.marquee-content', {
-                x: '-50%',
-                duration: 30,
-                ease: 'none',
-                repeat: -1
-            });
+            overlay.style.width = '50%';
         }
         
-        // Enhanced Parallax on Hero Image
-        window.addEventListener('scroll', () => {
-            const scrolled = window.pageYOffset;
-            const heroImg = document.querySelector('header img');
-            if(heroImg) {
-                heroImg.style.transform = `translateY(${scrolled * 0.5}px) scale(${1 + scrolled * 0.0002})`;
+        // ==================== FOOD RANDOMIZER ====================
+        
+        const foods = [
+            { name: "Chả Mực Hạ Long", emoji: "🦑" },
+            { name: "Bánh Đa Cua", emoji: "🦀" },
+            { name: "Sá Sùng", emoji: "🌊" },
+            { name: "Ngán Vân Đồn", emoji: "🐚" },
+            { name: "Bánh Gật Gù", emoji: "🍪" },
+            { name: "Hải Sản Tươi Sống", emoji: "🦞" },
+            { name: "Nem Cua Bể", emoji: "🌯" },
+            { name: "Ốc Hương", emoji: "🐌" },
+            { name: "Cơm Nắm", emoji: "🍙" },
+            { name: "Rượu Ngô Yên Tử", emoji: "🍶" }
+        ];
+        
+        function randomFood() {
+            const foodResult = document.getElementById('food-result');
+            const randomIndex = Math.floor(Math.random() * foods.length);
+            const selected = foods[randomIndex];
+            
+            foodResult.style.transform = 'scale(0) rotate(-270deg)';
+            foodResult.style.opacity = '0';
+            
+            setTimeout(() => {
+                foodResult.textContent = `${selected.emoji} ${selected.name}`;
+                foodResult.style.transform = 'scale(1) rotate(0)';
+                foodResult.style.opacity = '1';
+                foodResult.style.color = '#005b96';
+            }, 300);
+        }
+        
+        // ==================== TREASURE HUNT ====================
+        
+        let treasureScore = 0;
+        let treasuresFound = new Set();
+        
+        const treasureData = {
+            1: {
+                name: "Đảo Titop",
+                description: "Được đặt theo tên của phi hành gia Gherman Titov. Từ đỉnh đảo, bạn có thể ngắm toàn cảnh Vịnh Hạ Long tuyệt đẹp!",
+                points: 100
+            },
+            2: {
+                name: "Hang Sửng Sốt",
+                description: "Một trong những hang động đẹp nhất Vịnh Hạ Long với hệ thống thạch nhũ kỳ vĩ. Diện tích khoảng 10,000m²!",
+                points: 150
+            },
+            3: {
+                name: "Đảo Tuần Châu",
+                description: "Trung tâm du lịch sôi động với các show biểu diễn đẳng cấp quốc tế. Nơi khởi đầu cho nhiều tour du thuyền sang trọng.",
+                points: 100
+            },
+            4: {
+                name: "Hang Đầu Gỗ",
+                description: "Hang động lớn nhất Vịnh Hạ Long, được UNESCO công nhận là di sản thiên nhiên thế giới. Hình thành cách đây 2 triệu năm!",
+                points: 200
+            },
+            5: {
+                name: "Làng Chài Cửa Vạn",
+                description: "Làng chài cổ xưa nhất Vịnh Hạ Long, hơn 300 tuổi. Nơi lưu giữ nét văn hóa biển đảo truyền thống.",
+                points: 150
             }
-        });
-        
-        // Smooth scroll for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if(target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-        
-        // Add tilt effect to cards on mouse move
-        document.querySelectorAll('.flip-card, .gallery-item').forEach(card => {
-            card.addEventListener('mousemove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                
-                const centerX = rect.width / 2;
-                const centerY = rect.height / 2;
-                
-                const rotateX = (y - centerY) / 10;
-                const rotateY = (centerX - x) / 10;
-                
-                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.05, 1.05, 1.05)`;
-            });
-            
-            card.addEventListener('mouseleave', () => {
-                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
-            });
-        });
-        
-        // Number counter animation
-        function animateCounter(element, target, duration = 2000) {
-            let start = 0;
-            const increment = target / (duration / 16);
-            const timer = setInterval(() => {
-                start += increment;
-                if(start >= target) {
-                    element.textContent = target;
-                    clearInterval(timer);
-                } else {
-                    element.textContent = Math.floor(start);
-                }
-            }, 16);
-        }
-        
-        // Intersection Observer for animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -100px 0px'
         };
         
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if(entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                    
-                    // Trigger counter animation when stats section is visible
-                    if(entry.target.closest('#so-lieu')) {
-                        const counters = document.querySelectorAll('.counter-number');
-                        counters.forEach(counter => {
-                            const target = parseInt(counter.getAttribute('data-count'));
-                            if(!counter.classList.contains('counted')) {
-                                counter.classList.add('counted');
-                                animateCounter(counter, target, 2500);
-                            }
-                        });
-                    }
-                }
-            });
-        }, observerOptions);
-        
-        document.querySelectorAll('.reveal, .smooth-reveal').forEach(el => observer.observe(el));
-        
-        // Enhanced Counter Animation with Stagger
-        function animateCounter(element, target, duration = 2000) {
-            let start = 0;
-            const increment = target / (duration / 16);
-            const timer = setInterval(() => {
-                start += increment;
-                if(start >= target) {
-                    element.textContent = target;
-                    clearInterval(timer);
-                    // Add celebration effect
-                    element.style.transform = 'scale(1.2)';
-                    setTimeout(() => {
-                        element.style.transform = 'scale(1)';
-                    }, 200);
-                } else {
-                    element.textContent = Math.floor(start);
-                }
-            }, 16);
+        function openTreasureGame() {
+            document.getElementById('treasure-game').classList.add('active');
+            document.body.style.overflow = 'hidden';
         }
         
-        // Magnetic Button Effect
-        document.querySelectorAll('.magnetic-button, a, button').forEach(btn => {
-            btn.addEventListener('mousemove', (e) => {
-                const rect = btn.getBoundingClientRect();
-                const x = e.clientX - rect.left - rect.width / 2;
-                const y = e.clientY - rect.top - rect.height / 2;
-                
-                btn.style.transform = `translate(${x * 0.1}px, ${y * 0.1}px)`;
-            });
-            
-            btn.addEventListener('mouseleave', () => {
-                btn.style.transform = 'translate(0, 0)';
-            });
-        });
-        
-        // Enhanced Smooth Reveal with Stagger
-        const smoothReveals = document.querySelectorAll('.smooth-reveal');
-        smoothReveals.forEach((el, index) => {
-            observer.observe(el);
-        });
-        
-        // Performance Optimization: Debounce scroll events
-        let ticking = false;
-        function optimizedScrollHandler() {
-            if (!ticking) {
-                window.requestAnimationFrame(() => {
-                    reveal();
-                    ticking = false;
-                });
-                ticking = true;
-            }
-        }
-        window.addEventListener('scroll', optimizedScrollHandler, { passive: true });
-        
-        // Lazy Loading Images
-        if ('loading' in HTMLImageElement.prototype) {
-            const images = document.querySelectorAll('img[loading="lazy"]');
-            images.forEach(img => {
-                img.src = img.dataset.src || img.src;
-            });
-        } else {
-            // Fallback for browsers that don't support lazy loading
-            const script = document.createElement('script');
-            script.src = 'https://cdnjs.cloudflare.com/ajax/libs/lazysizes/5.3.2/lazysizes.min.js';
-            document.body.appendChild(script);
+        function closeTreasureGame() {
+            document.getElementById('treasure-game').classList.remove('active');
+            document.body.style.overflow = 'auto';
         }
         
-        // Enhanced Parallax with requestAnimationFrame
-        let scrollY = 0;
-        function updateParallax() {
-            scrollY = window.pageYOffset;
-            
-            // Hero parallax
-            const heroImg = document.querySelector('header img');
-            if(heroImg) {
-                heroImg.style.transform = `translateY(${scrollY * 0.5}px) scale(${1 + scrollY * 0.0002})`;
+        function findTreasure(id) {
+            if (treasuresFound.has(id)) {
+                alert('Bạn đã khám phá địa điểm này rồi! Hãy thử địa điểm khác.');
+                return;
             }
             
-            // Floating islands parallax
-            document.querySelectorAll('.floating-island').forEach((island, index) => {
-                const speed = 0.2 + (index * 0.1);
-                island.style.transform = `translateY(${scrollY * speed}px)`;
-            });
+            const treasure = treasureData[id];
+            treasuresFound.add(id);
+            treasureScore += treasure.points;
             
-            requestAnimationFrame(updateParallax);
-        }
-        updateParallax();
-        
-        // Section Active State for Navigation
-        let activeSection = '';
-        window.addEventListener('scroll', () => {
-            const sections = document.querySelectorAll('section[id], header');
-            const scrollPos = window.scrollY + window.innerHeight / 3;
+            document.getElementById('treasure-score').textContent = treasureScore;
+            document.getElementById('treasure-found').textContent = treasuresFound.size;
             
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                const sectionHeight = section.offsetHeight;
-                const sectionId = section.getAttribute('id') || 'hero';
-                
-                if(scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
-                    if(activeSection !== sectionId) {
-                        activeSection = sectionId;
-                        // Update active nav link
-                        document.querySelectorAll('nav a').forEach(link => {
-                            link.classList.remove('text-qn-gold');
-                            if(link.getAttribute('href') === `#${sectionId}`) {
-                                link.classList.add('text-qn-gold');
-                            }
-                        });
-                    }
-                }
-            });
-        });
-        
-        // Improved Error Handling
-        window.addEventListener('error', (e) => {
-            console.warn('Error handled gracefully:', e.message);
-        });
-        
-        // Add loading="lazy" to images for better performance
-        document.querySelectorAll('img').forEach(img => {
-            if(!img.hasAttribute('loading')) {
-                img.setAttribute('loading', 'lazy');
+            const infoBox = document.getElementById('treasure-info');
+            document.getElementById('treasure-title').textContent = `🎉 ${treasure.name}`;
+            document.getElementById('treasure-description').textContent = treasure.description;
+            infoBox.classList.remove('hidden');
+            
+            const island = document.querySelector(`[data-treasure="${id}"]`);
+            if (island) island.classList.add('found');
+            
+            if (treasuresFound.size === 5) {
+                setTimeout(() => {
+                    alert('🎊 Chúc mừng! Bạn đã khám phá hết tất cả các địa điểm! Tổng điểm: ' + treasureScore);
+                }, 500);
             }
-        });
-        
-        // Optimize image comparison for mobile
-        const comparisonContainer = document.getElementById('comparison-container');
-        if(comparisonContainer && window.innerWidth <= 768) {
-            comparisonContainer.style.height = '300px';
         }
+        
+        function resetTreasureGame() {
+            treasureScore = 0;
+            treasuresFound.clear();
+            document.getElementById('treasure-score').textContent = '0';
+            document.getElementById('treasure-found').textContent = '0';
+            document.getElementById('treasure-info').classList.add('hidden');
+            
+            document.querySelectorAll('.treasure-island').forEach(island => {
+                island.classList.remove('found');
+            });
+        }
+        
+        // ==================== QUIZ GAME ====================
+        
+        const quizQuestions = [
+            {
+                question: "Vịnh Hạ Long có bao nhiêu hòn đảo?",
+                options: ["1,969 hòn", "1,600 hòn", "2,000 hòn", "1,000 hòn"],
+                correct: 0
+            },
+            {
+                question: "Quảng Ninh có bao nhiêu thành phố?",
+                options: ["2", "3", "4", "5"],
+                correct: 2
+            },
+            {
+                question: "Món ăn đặc sản nổi tiếng nhất Quảng Ninh là gì?",
+                options: ["Phở", "Chả Mực Hạ Long", "Bún Chả", "Nem Rán"],
+                correct: 1
+            },
+            {
+                question: "Vua nào đã xuất gia ở Yên Tử?",
+                options: ["Lý Thái Tổ", "Trần Nhân Tông", "Lê Lợi", "Quang Trung"],
+                correct: 1
+            },
+            {
+                question: "UNESCO công nhận Vịnh Hạ Long lần đầu vào năm nào?",
+                options: ["1994", "2000", "1990", "1985"],
+                correct: 0
+            },
+            {
+                question: "Sân bay quốc tế đầu tiên của tư nhân ở VN?",
+                options: ["Nội Bài", "Tân Sơn Nhất", "Vân Đồn", "Đà Nẵng"],
+                correct: 2
+            },
+            {
+                question: "Đảo nào được đặt tên theo phi hành gia Nga?",
+                options: ["Tuần Châu", "Titop", "Cát Bà", "Vân Đồn"],
+                correct: 1
+            },
+            {
+                question: "Hang động lớn nhất Vịnh Hạ Long?",
+                options: ["Hang Sửng Sốt", "Hang Đầu Gỗ", "Hang Thiên Cung", "Hang Trống"],
+                correct: 1
+            },
+            {
+                question: "Quảng Ninh nổi tiếng với khai thác gì?",
+                options: ["Dầu mỏ", "Than đá", "Vàng", "Sắt"],
+                correct: 1
+            },
+            {
+                question: "Làng chài cổ xưa nhất Vịnh Hạ Long?",
+                options: ["Cửa Vạn", "Ba Hang", "Vông Viêng", "Hòn Gai"],
+                correct: 0
+            }
+        ];
+        
+        let currentQuizQuestion = 0;
+        let quizScore = 0;
+        
+        function openQuizGame() {
+            document.getElementById('quiz-game').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            resetQuizGame();
+            showQuizQuestion();
+        }
+        
+        function closeQuizGame() {
+            document.getElementById('quiz-game').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        function showQuizQuestion() {
+            if (currentQuizQuestion >= quizQuestions.length) {
+                showQuizResult();
+                return;
+            }
+            
+            const question = quizQuestions[currentQuizQuestion];
+            document.getElementById('quiz-question').textContent = question.question;
+            document.getElementById('quiz-current').textContent = currentQuizQuestion + 1;
+            document.getElementById('quiz-progress').style.width = ((currentQuizQuestion + 1) / quizQuestions.length * 100) + '%';
+            
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'quiz-option p-5 rounded-xl';
+                optionDiv.innerHTML = option;
+                optionDiv.onclick = () => checkQuizAnswer(index);
+                optionsContainer.appendChild(optionDiv);
+            });
+        }
+        
+        function checkQuizAnswer(selectedIndex) {
+            const question = quizQuestions[currentQuizQuestion];
+            const options = document.querySelectorAll('.quiz-option');
+            
+            options.forEach(opt => opt.classList.add('disabled'));
+            
+            if (selectedIndex === question.correct) {
+                options[selectedIndex].classList.add('correct');
+                quizScore++;
+                document.getElementById('quiz-score').textContent = quizScore;
+            } else {
+                options[selectedIndex].classList.add('incorrect');
+                options[question.correct].classList.add('correct');
+            }
+            
+            setTimeout(() => {
+                currentQuizQuestion++;
+                showQuizQuestion();
+            }, 2000);
+        }
+        
+        function showQuizResult() {
+            document.getElementById('quiz-question-container').classList.add('hidden');
+            const resultDiv = document.getElementById('quiz-result');
+            resultDiv.classList.remove('hidden');
+            
+            const percentage = (quizScore / quizQuestions.length) * 100;
+            let icon, title, message;
+            
+            if (percentage >= 80) {
+                icon = '🏆';
+                title = 'Xuất Sắc!';
+                message = `Bạn là chuyên gia về Quảng Ninh với ${quizScore}/10 điểm!`;
+            } else if (percentage >= 60) {
+                icon = '🎉';
+                title = 'Giỏi Lắm!';
+                message = `Bạn hiểu biết khá tốt về Quảng Ninh! ${quizScore}/10 điểm.`;
+            } else {
+                icon = '📚';
+                title = 'Cố Gắng Thêm!';
+                message = `Bạn cần tìm hiểu thêm về Quảng Ninh nhé! ${quizScore}/10 điểm.`;
+            }
+            
+            document.getElementById('quiz-result-icon').textContent = icon;
+            document.getElementById('quiz-result-title').textContent = title;
+            document.getElementById('quiz-result-message').textContent = message;
+        }
+        
+        function resetQuizGame() {
+            currentQuizQuestion = 0;
+            quizScore = 0;
+            document.getElementById('quiz-score').textContent = '0';
+            document.getElementById('quiz-question-container').classList.remove('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+        }
+        
+        // Marquee Animation
+        const marqueeContent = document.querySelector('.marquee-content');
+        if (marqueeContent) {
+            const marqueeClone = marqueeContent.cloneNode(true);
+            marqueeContent.parentElement.appendChild(marqueeClone);
+        }
+        
+        // ==================== INITIALIZATION ====================
+        
+        window.addEventListener('load', function() {
+            createStars();
+            initComparison();
+        });
     </script>
 </body>
 </html>
